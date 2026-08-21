@@ -5,7 +5,7 @@ set -e
 mkdir -p /data /app/uploads
 
 echo "→ Menjalankan migrasi database..."
-node node_modules/prisma/build/index.js migrate deploy
+node prisma/migrate.mjs
 
 echo "→ Seeding data awal (idempoten)..."
 node prisma/seed.mjs || echo "  (seed dilewati)"

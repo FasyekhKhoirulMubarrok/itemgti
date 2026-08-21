@@ -33,9 +33,10 @@ COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 COPY --from=builder /app/public ./public
 
-# Prisma: skema, migrasi, seed + CLI & engine untuk `migrate deploy`
+# Prisma: skema, migrasi, seed + @prisma/client & engine.
+# Migrasi dijalankan lewat prisma/migrate.mjs (pakai @prisma/client saja,
+# tanpa CLI prisma) agar tidak butuh dependency CLI di image produksi.
 COPY --from=builder /app/prisma ./prisma
-COPY --from=builder /app/node_modules/prisma ./node_modules/prisma
 COPY --from=builder /app/node_modules/@prisma ./node_modules/@prisma
 COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
 # Pastikan binary sharp (resize gambar) tersedia
