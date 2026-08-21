@@ -1,0 +1,21 @@
+node_modules
+.next
+.git
+.gitignore
+npm-debug.log*
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Rahasia & data lokal — jangan dibaked ke image
+.env
+.env.local
+prisma/dev.db
+prisma/dev.db-journal
+
+# Aset upload lokal (dev) — di produksi pakai volume
+uploads
+public/uploads
+
+# Referensi desain, tidak dibutuhkan runtime
+design_handoff_itemgti

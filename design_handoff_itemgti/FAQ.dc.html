@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap">
+<link rel="stylesheet" href="_ds/nocturne-999828cf-baec-4c57-9e53-ebd882be0864/styles.css">
+<script src="_ds/nocturne-999828cf-baec-4c57-9e53-ebd882be0864/_ds_bundle.js"></script>
+<style>
+:root{
+--color-bg:#121c2e;--color-surface:#16233a;--color-section:#16324a;
+--color-text:#e4eefb;--color-divider:rgba(126,227,242,.20);
+--color-accent:#7ee3f2;--color-accent-100:#e2fafd;--color-accent-200:#b9f1f9;--color-accent-300:#9ce9f4;
+--color-accent-400:#62cfe0;--color-accent-500:#7ee3f2;--color-accent-600:#3fb3c6;--color-accent-700:#2b8fa2;
+--color-accent-800:#1f5f6e;--color-accent-900:#173b4b;
+--color-neutral-500:#8fa6c4;--color-neutral-600:#6d84a2;--color-neutral-700:#3a4d69;
+--radius-sm:4px;--radius-md:4px;--radius-lg:4px;
+--shadow-sm:0 5px 0 #0d1728, 0 0 0 3px #0b1020;
+--shadow-md:0 8px 0 #0d1728, 0 0 0 3px #0b1020;
+--shadow-lg:0 12px 0 #0a1220, 0 0 0 3px #0b1020;
+}
+</style>
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:hidden;background:#0d1524}
+a{color:var(--color-accent);text-decoration:none}
+a:hover{color:var(--color-accent-400)}
+h1,h2,h6,[data-h1]{font-family:Silkscreen,monospace!important;font-weight:400!important;text-transform:uppercase;letter-spacing:0!important;text-shadow:0 4px 0 #0b1020}
+h1,[data-h1]{line-height:1.25!important}
+h6{text-shadow:none;font-size:11px!important;letter-spacing:.1em!important}
+@keyframes itg-pulse{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:.9;transform:scale(1.3)}}
+@media (max-width:1180px){nav.nav > span[data-desk]{display:none!important}}
+@media (max-width:760px){
+[data-pad]{padding-left:18px!important;padding-right:18px!important}
+[data-cols]{grid-template-columns:minmax(0,1fr)!important}
+[data-h1]{font-size:23px!important}
+nav.nav{flex-wrap:wrap!important;row-gap:8px!important}
+}
+</style>
+</helmet>
+
+<div style="position:sticky;top:0;z-index:40;background:color-mix(in srgb,#121c2e 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--color-divider)">
+  <nav class="nav" data-pad style="max-width:1180px;margin:0 auto;padding:11px 40px;gap:20px">
+    <span style="display:flex;align-items:center;gap:14px;flex:none;margin-right:auto">
+      <a href="ItemGTI.dc.html" class="nav-brand" style="display:flex;align-items:center;gap:10px;margin-right:0">
+        <img src="uploads/aset-1786107794224-i0i4.jpeg" style="width:28px;height:28px;border-radius:4px;object-fit:cover;object-position:50% 40%">itemgti
+      </a>
+      <span title="Online · buka 07.00–02.00 WIB" style="display:flex;align-items:center;gap:7px;padding:5px 9px;border-radius:var(--radius-sm);border:1px solid var(--color-divider);font:500 11.5px var(--font-heading);color:#7ef2a0;flex:none">
+        <span style="width:7px;height:7px;border-radius:50%;background:#7ef2a0;animation:itg-pulse 2.4s ease-in-out infinite"></span>Online
+      </span>
+    </span>
+    <span data-desk style="display:flex;gap:20px;align-items:center;min-width:0;flex:1 1 auto;overflow-x:auto;white-space:nowrap;scrollbar-width:none">
+      <a href="ItemGTI.dc.html#rate">Rate</a>
+      <a href="ItemGTI.dc.html#kenapa">Kenapa Kami</a>
+      <a href="ItemGTI.dc.html#cara">Cara Transaksi</a>
+      <a href="Katalog.dc.html">Katalog</a>
+      <a href="FAQ.dc.html" style="color:var(--color-text)">FAQ</a>
+      <a href="ItemGTI.dc.html#tentang">Tentang</a>
+    </span>
+    <a class="btn btn-primary" href="{{ waLink }}" target="_blank" style="flex:none"><img src="uploads/whatsapp.png" style="width:16px;height:16px;flex:none">Hubungi Kami</a>
+  </nav>
+</div>
+
+<main data-pad style="max-width:1180px;margin:0 auto;padding:0 40px 60px">
+  <section style="padding:44px 0 0">
+    <a href="ItemGTI.dc.html" style="font-size:12px">← Kembali ke halaman utama</a>
+    <h6 style="color:var(--color-accent);margin:16px 0 12px">FAQ</h6>
+    <h1 data-h1 style="font-size:34px;margin:0 0 12px;max-width:24ch">Pertanyaan yang sering masuk</h1>
+    <p style="margin:0 0 30px;max-width:56ch;font-size:15px;color:color-mix(in srgb,var(--color-text) 68%,transparent)">Kalau jawabannya belum ada di sini, chat aja — dibales 1–2 menit.</p>
+    <div data-cols style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:26px;align-items:start">
+      <div style="display:flex;flex-direction:column">
+        <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="7">
+          <div style="border-bottom:1px solid var(--color-divider)">
+            <button onClick="{{ f.toggle }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 2px;background:transparent;border:0;cursor:pointer;color:var(--color-text);font:500 15.5px var(--font-heading);text-align:left" style-hover="color:var(--color-accent)">
+              <span>{{ f.q }}</span>
+              <span style="color:var(--color-accent);font-size:19px;line-height:1">{{ f.sign }}</span>
+            </button>
+            <sc-if value="{{ f.open }}">
+              <p style="margin:0;padding:0 2px 18px;max-width:64ch;font-size:14px;line-height:1.6;color:color-mix(in srgb,var(--color-text) 68%,transparent);white-space:pre-line">{{ f.a }}</p>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="card elev-sm" style="padding:18px;gap:10px">
+          <div class="card-kicker">Masih bingung?</div>
+          <div style="font-size:13.5px;color:color-mix(in srgb,var(--color-text) 68%,transparent)">Chat langsung ke tim kami. Tidak ada minimal transaksi, dan nego terbuka untuk nominal besar.</div>
+          <a class="btn btn-primary btn-block" href="{{ waLink }}" target="_blank"><img src="uploads/whatsapp.png" style="width:17px;height:17px;flex:none">Chat WhatsApp</a>
+          <a class="btn btn-secondary btn-block" href="https://instagram.com/itemgtii" target="_blank"><img src="uploads/instagram.png" style="width:17px;height:17px;flex:none">Instagram @itemgtii</a>
+        </div>
+        <div class="card elev-sm" style="padding:18px;gap:9px">
+          <div style="display:flex;justify-content:space-between;font-size:12px"><span class="text-muted">Jam operasional</span><span>07.00–02.00 WIB</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px"><span class="text-muted">Berdiri</span><span>2021</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px"><span class="text-muted">Pembayaran</span><span>QRIS · E-Wallet · Bank · Crypto</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+const WA = '62895385024325';
+const FAQ = [
+  { q: 'Aman gak kalau bayar duluan?', a: 'Aman. Store kami berdiri dari 2021 dan sudah menghandle lebih dari jutaan transaksi. Bukti testi bisa kamu lihat di halaman utama dan lebih banyak lagi di Instagram @itemgtii.' },
+  { q: 'Minimal transaksi berapa?', a: 'Kami tidak ada minimal transaksi, baik jual maupun beli. Kami sangat terbuka dengan customer baru, jadi jangan ragu untuk transaksi.' },
+  { q: 'Berapa lama prosesnya?', a: 'Untuk pengiriman dan penjualan DL kami pastikan diproses kurang dari 1 menit.\nUntuk jual/beli akun prosesnya hanya 5–20 menit.' },
+  { q: 'Bisa nego harga?', a: 'Bisa banget kalau kamu transaksi dengan nominal besar. Kami sangat terbuka untuk negosiasi harga.' },
+  { q: 'Metode pembayaran apa saja?', a: 'QRIS, E-Wallet (DANA, OVO, GoPay, ShopeePay), transfer Bank Indonesia (BCA, BRI, Mandiri, SeaBank), Bank Malaysia (Touch n Go, Maybank) dan juga Crypto (USDT, BTC).' },
+  { q: 'Cara jual akun ke itemgti?', a: 'Chat WhatsApp kami, kirim detail akun dan screenshot isinya. Setelah harga sepakat, prosesnya 5–20 menit dan dana langsung kami transfer.' },
+  { q: 'Jasa midman biayanya berapa?', a: 'Untuk jasa ini kamu bisa langsung chat kami saja, karena setiap jumlah bisa berbeda ratenya — yang tentunya bersahabat.' }
+];
+
+const KEY = 'itemgti_admin_v1';
+class Component extends DCLogic {
+  state = { open: 0, data: null };
+  componentDidMount() {
+    try { const raw = localStorage.getItem(KEY); if (raw) this.setState({ data: JSON.parse(raw) }); } catch (e) {}
+  }
+  renderVals() {
+    const d = this.state.data || {};
+    const list = (d.faq && d.faq.length) ? d.faq : FAQ;
+    return {
+      waLink: 'https://wa.me/' + (d.wa || WA),
+      faqs: list.map((f, i) => ({
+        q: f.q, a: f.a, open: this.state.open === i, sign: this.state.open === i ? '−' : '+',
+        toggle: () => this.setState({ open: this.state.open === i ? -1 : i })
+      }))
+    };
+  }
+}
+
+</script>
+</body>
+</html>

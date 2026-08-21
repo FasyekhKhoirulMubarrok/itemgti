@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap">
+<link rel="stylesheet" href="_ds/nocturne-999828cf-baec-4c57-9e53-ebd882be0864/styles.css">
+<script src="_ds/nocturne-999828cf-baec-4c57-9e53-ebd882be0864/_ds_bundle.js"></script>
+<script src="./image-slot.js"></script>
+<style>
+:root{
+--color-bg:#121c2e;--color-surface:#16233a;--color-section:#16324a;
+--color-text:#e4eefb;--color-divider:rgba(126,227,242,.20);
+--color-accent:#7ee3f2;--color-accent-100:#e2fafd;--color-accent-200:#b9f1f9;--color-accent-300:#9ce9f4;
+--color-accent-400:#62cfe0;--color-accent-500:#7ee3f2;--color-accent-600:#3fb3c6;--color-accent-700:#2b8fa2;
+--color-accent-800:#1f5f6e;--color-accent-900:#173b4b;
+--color-neutral-500:#8fa6c4;--color-neutral-600:#6d84a2;--color-neutral-700:#3a4d69;
+--radius-sm:4px;--radius-md:4px;--radius-lg:4px;
+--shadow-sm:0 5px 0 #0d1728, 0 0 0 3px #0b1020;
+--shadow-md:0 8px 0 #0d1728, 0 0 0 3px #0b1020;
+--shadow-lg:0 12px 0 #0a1220, 0 0 0 3px #0b1020;
+}
+</style>
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:hidden;background:#0d1524}
+a{color:var(--color-accent);text-decoration:none}
+a:hover{color:var(--color-accent-400)}
+h1,h2,h6,[data-h1],[data-h2]{font-family:Silkscreen,monospace!important;font-weight:400!important;text-transform:uppercase;letter-spacing:0!important;text-shadow:0 4px 0 #0b1020}
+h1,[data-h1]{line-height:1.25!important}
+h2,[data-h2]{line-height:1.3!important}
+h6{text-shadow:none;font-size:11px!important;letter-spacing:.1em!important}
+@keyframes itg-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes itg-pulse{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:.9;transform:scale(1.3)}}
+@keyframes itg-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+[data-mob]{display:none!important}
+@media (max-width:1180px){[data-hours]{display:none}
+nav.nav > span[data-desk]{display:none!important}
+nav.nav button[data-mob]{display:flex!important}}
+@media (max-width:1020px){[data-cols]{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:760px){
+[data-mob]{display:flex!important}
+[data-desk]{display:none!important}
+[data-pad]{padding-left:18px!important;padding-right:18px!important}
+[data-cols]{grid-template-columns:minmax(0,1fr)!important}
+[data-h1]{font-size:23px!important}
+[data-h2]{font-size:18px!important}
+[data-hero]{height:430px!important}
+[data-flex]{flex-wrap:wrap!important}
+nav.nav{flex-wrap:wrap!important;row-gap:8px!important}
+}
+</style>
+</helmet>
+
+
+<sc-if value="{{ showGate }}" hint-placeholder-val="{{ true }}">
+<div style="position:fixed;inset:0;z-index:90;background:radial-gradient(120% 90% at 12% 0%, #1c4a63 0%, #121c2e 55%, #0d1524 100%);display:flex;align-items:center;justify-content:center;padding:32px">
+  <div style="width:min(560px,100%);animation:itg-rise .5s ease both">
+    <div style="display:flex;align-items:center;gap:11px;margin-bottom:34px">
+      <img src="uploads/aset-1786107794224-i0i4.jpeg" style="width:34px;height:34px;border-radius:10px;object-fit:cover;object-position:50% 40%">
+      <span style="font:500 19px var(--font-heading);letter-spacing:-.02em">itemgti</span>
+    </div>
+    <div style="font:400 11px var(--font-heading);letter-spacing:.18em;text-transform:uppercase;color:var(--color-accent-300);margin-bottom:14px">Pilih bahasa / Select language</div>
+    <h1 data-h1 style="font-size:31px;margin:0 0 14px;letter-spacing:-.03em" data-en="Buy &amp; Sell Growtopia DL / BGL">Jual &amp; Beli DL / BGL Growtopia</h1>
+    <p style="margin:0 0 34px;max-width:46ch;color:color-mix(in srgb,var(--color-text) 62%,transparent);font-size:14px" data-en="Trusted store since 2021 — DL, BGL, accounts, midman &amp; BGL Donation Box take service.">Store terpercaya sejak 2021 — DL, BGL, akun, midman &amp; jasa take BGL Donation Box.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <button class="btn btn-primary" onClick="{{ pickId }}" style="padding:12px 22px;font-size:14px">Bahasa Indonesia</button>
+      <button class="btn btn-secondary" onClick="{{ pickEn }}" style="padding:12px 22px;font-size:14px">English</button>
+    </div>
+    <div style="margin-top:44px;height:1px;background:linear-gradient(to right,transparent,var(--color-divider) 48px,var(--color-divider) calc(100% - 48px),transparent)"></div>
+    <div style="margin-top:14px;display:flex;gap:20px;flex-wrap:wrap;font-size:11px;color:color-mix(in srgb,var(--color-text) 45%,transparent)">
+      <span>@itemgtii</span><span>WA 0895-3850-24325</span><span>Est. 2021</span>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<div data-stage>
+
+<div style="position:sticky;top:0;z-index:40;background:color-mix(in srgb,#121c2e 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--color-divider)">
+  <nav class="nav" data-pad style="max-width:1180px;margin:0 auto;padding:11px 40px;gap:20px">
+    <span style="display:flex;align-items:center;gap:14px;flex:none;margin-right:auto">
+    <a href="#top" class="nav-brand" style="display:flex;align-items:center;gap:10px;margin-right:0">
+      <img src="uploads/aset-1786107794224-i0i4.jpeg" style="width:28px;height:28px;border-radius:8px;object-fit:cover;object-position:50% 40%">itemgti
+    </a>
+      <span style="position:relative;flex:none">
+        <button onClick="{{ toggleStatus }}" title="{{ statusTip }}" style="display:flex;align-items:center;gap:7px;padding:5px 9px;border-radius:var(--radius-sm);border:1px solid var(--color-divider);background:transparent;cursor:pointer;color:{{ statusColor }};font:500 11.5px var(--font-heading)">
+          <span style="width:7px;height:7px;border-radius:50%;background:{{ statusDot }};animation:itg-pulse 2.4s ease-in-out infinite"></span>{{ statusText }}
+        </button>
+        <sc-if value="{{ statusOpen }}">
+          <span style="position:absolute;left:0;top:calc(100% + 9px);z-index:60;width:238px;display:flex;flex-direction:column;gap:9px;padding:14px;background:var(--color-surface);box-shadow:var(--shadow-md);border-radius:var(--radius-md)">
+            <span style="display:flex;justify-content:space-between;font-size:12px"><span class="text-muted" data-en="Status">Status</span><span style="color:{{ statusColor }}">{{ statusText }}</span></span>
+            <span style="display:flex;justify-content:space-between;font-size:12px"><span class="text-muted" data-en="Hours">Jam buka</span><span>{{ hours }}</span></span>
+            <span style="display:flex;justify-content:space-between;font-size:12px"><span class="text-muted" data-en="Reply">Balas chat</span><span data-en="1–2 minutes">1–2 menit</span></span>
+            <span style="height:1px;background:var(--color-divider)"></span>
+            <a href="{{ chWa }}" target="_blank" style="font-size:12px" data-en="WA rate channel">Saluran rate WhatsApp</a>
+            <a href="{{ chIg }}" target="_blank" style="font-size:12px" data-en="IG channel">Saluran Instagram</a>
+          </span>
+        </sc-if>
+      </span>
+    </span>
+    <span data-desk style="display:flex;gap:20px;align-items:center;min-width:0;flex:1 1 auto;overflow-x:auto;white-space:nowrap;scrollbar-width:none">
+      <a href="#rate" data-en="Rate">Rate</a>
+      <a href="#kenapa" data-en="Why us">Kenapa Kami</a>
+      <a href="#cara" data-en="How to">Cara Transaksi</a>
+      <a href="Katalog.dc.html" data-en="Accounts">Katalog</a>
+      <a href="#testimoni" data-en="Reviews">Testimoni</a>
+      <a href="FAQ.dc.html">FAQ</a>
+      <a href="#tentang" data-en="About">Tentang</a>
+    </span>
+    <span style="display:flex;align-items:center;gap:10px;flex:none">
+    <div class="seg" style="flex:none">
+      <label class="seg-opt" onClick="{{ pickId }}" style="{{ segIdStyle }}">ID</label>
+      <label class="seg-opt" onClick="{{ pickEn }}" style="{{ segEnStyle }}">EN</label>
+    </div>
+    <button data-mob class="btn btn-secondary btn-icon" onClick="{{ toggleMenu }}" style="border-color:var(--color-divider)">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+    </button>
+    <a data-desk class="btn btn-primary" href="{{ waLink }}" target="_blank" style="flex:none" data-en="Chat us">Hubungi Kami</a>
+    </span>
+  </nav>
+  <sc-if value="{{ menuOpen }}">
+    <div style="padding:10px 18px 16px;display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--color-divider)">
+      <a href="#rate" onClick="{{ closeMenu }}" style="padding:9px 4px;color:var(--color-text)" data-en="Rate">Rate</a>
+      <a href="#kenapa" onClick="{{ closeMenu }}" style="padding:9px 4px;color:var(--color-text)" data-en="Why us">Kenapa Kami</a>
+      <a href="#cara" onClick="{{ closeMenu }}" style="padding:9px 4px;color:var(--color-text)" data-en="How to">Cara Transaksi</a>
+      <a href="Katalog.dc.html" style="padding:9px 4px;color:var(--color-text)" data-en="Accounts">Katalog</a>
+      <a href="#testimoni" onClick="{{ closeMenu }}" style="padding:9px 4px;color:var(--color-text)" data-en="Reviews">Testimoni</a>
+      <a href="FAQ.dc.html" style="padding:9px 4px;color:var(--color-text)">FAQ</a>
+      <a href="#tentang" onClick="{{ closeMenu }}" style="padding:9px 4px;color:var(--color-text)" data-en="About">Tentang</a>
+    </div>
+  </sc-if>
+</div>
+
+<div id="top" style="position:relative;overflow:hidden" data-hero>
+  <div data-hero style="position:relative;height:520px">
+    <img src="uploads/aset-1786107794224-i0i4.jpeg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 36%">
+    <div style="position:absolute;inset:0;background:linear-gradient(100deg,#0d1524 6%,color-mix(in srgb,#121c2e 76%,transparent) 44%,color-mix(in srgb,#121c2e 18%,transparent) 100%)"></div>
+    <div data-pad style="position:absolute;inset:0;max-width:1180px;margin:0 auto;padding:0 40px;display:flex;flex-direction:column;justify-content:center">
+      <div style="max-width:640px">
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:14px">
+          <span style="width:7px;height:7px;border-radius:50%;background:var(--color-accent);animation:itg-pulse 2.4s ease-in-out infinite"></span>
+          <span style="font:400 11px var(--font-heading);letter-spacing:.16em;text-transform:uppercase;color:var(--color-accent-300)">{{ heroStatus }}</span>
+        </div>
+        <h1 data-h1 style="font-size:37px;line-height:1.25;letter-spacing:-.035em;margin:0 0 14px;text-wrap:pretty"><span data-en="Buy &amp; Sell ">Jual &amp; Beli </span><span style="color:var(--color-accent)">DL</span> / <span style="color:var(--color-accent)">BGL</span><span data-en=" Growtopia, no drama."> Growtopia, tanpa drama.</span></h1>
+        <p style="max-width:46ch;font-size:15.5px;color:color-mix(in srgb,var(--color-text) 74%,transparent);margin:0 0 22px" data-en="You deal straight with our team. Sending DL takes under a minute, and your chat gets answered fast.">Kamu transaksi langsung sama tim kami. Kirim DL di bawah 1 menit, chat kamu dibales cepet.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="{{ waLink }}" target="_blank" style="padding:11px 20px;background:color-mix(in srgb,#121c2e 60%,transparent)" data-en="Order via WhatsApp"><img src="uploads/whatsapp.png" style="width:17px;height:17px;flex:none">Order via WhatsApp</a>
+          <a class="btn btn-secondary" href="#rate" style="padding:11px 20px;background:color-mix(in srgb,#121c2e 55%,transparent)" data-en="Today's rate">Lihat Rate Hari Ini</a>
+        </div>
+      </div>
+    </div>
+    <div data-desk style="position:absolute;right:0;bottom:0;display:flex;gap:1px">
+      <div style="padding:14px 20px;background:color-mix(in srgb,#121c2e 84%,transparent);backdrop-filter:blur(8px)"><div style="font:500 22px var(--font-heading)">1jt+</div><div style="font-size:10.5px;color:color-mix(in srgb,var(--color-text) 55%,transparent)" data-en="transactions">transaksi</div></div>
+      <div style="padding:14px 20px;background:color-mix(in srgb,#121c2e 84%,transparent);backdrop-filter:blur(8px)"><div style="font:500 22px var(--font-heading)">2021</div><div style="font-size:10.5px;color:color-mix(in srgb,var(--color-text) 55%,transparent)" data-en="established">berdiri</div></div>
+      <div style="padding:14px 20px;background:color-mix(in srgb,#121c2e 84%,transparent);backdrop-filter:blur(8px)"><div style="font:500 22px var(--font-heading)">1–2 mnt</div><div style="font-size:10.5px;color:color-mix(in srgb,var(--color-text) 55%,transparent)" data-en="reply time">balas chat</div></div>
+    </div>
+  </div>
+</div>
+
+<main data-pad style="max-width:1180px;margin:0 auto;padding:0 40px">
+
+  <section style="padding:34px 0 0">
+    <div style="position:relative;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);background:var(--color-surface)">
+      <div style="display:flex;transition:transform .7s cubic-bezier(.4,0,.2,1);transform:translateX({{ slideOffset }})">
+        <sc-for list="{{ banners }}" as="b" hint-placeholder-count="5">
+          <div style="flex:0 0 100%;height:360px;position:relative">
+            <sc-if value="{{ b.has }}">
+              <span style="position:absolute;inset:0;background-size:cover;background-position:center;background-image:{{ b.srcCss }}"></span>
+            </sc-if>
+            <sc-if value="{{ b.empty }}">
+              <image-slot id="{{ b.id }}" shape="rect" placeholder="{{ b.ph }}"></image-slot>
+            </sc-if>
+            <sc-if value="{{ b.caption }}">
+              <div style="position:absolute;inset:auto 0 0 0;padding:22px 24px;background:linear-gradient(to top,#121c2e 10%,transparent);font:500 14px var(--font-heading)">{{ b.caption }}</div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <div style="position:absolute;right:20px;bottom:18px;display:flex;gap:7px;z-index:2">
+        <sc-for list="{{ dots }}" as="d" hint-placeholder-count="5">
+          <button onClick="{{ d.go }}" style="width:24px;height:4px;border:0;padding:0;border-radius:99px;cursor:pointer;background:{{ d.bg }}"></button>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="rate" style="padding:80px 0 0">
+    <h6 style="color:var(--color-accent);margin:0 0 12px" data-en="Today's rate">Rate Hari Ini</h6>
+    <h2 data-h2 style="margin:0 0 26px;letter-spacing:-.025em" data-en="DL &amp; BGL rate, updated daily.">Rate DL &amp; BGL, update harian.</h2>
+    <div data-cols style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start">
+      <div class="card elev-sm" style="padding:18px 8px 8px">
+        <table class="table" data-desk>
+          <thead><tr><th data-en="Item">Item</th><th data-en="You buy">Kamu Beli</th><th data-en="You sell">Kamu Jual</th><th data-en="Status">Status</th></tr></thead>
+          <tbody>
+            <sc-for list="{{ rateRows }}" as="r" hint-placeholder-count="4">
+              <tr><td>{{ r.item }}</td><td>{{ r.buy }}</td><td>{{ r.sell }}</td><td><span class="{{ r.tagClass }}" style="white-space:nowrap">{{ r.status }}</span></td></tr>
+            </sc-for>
+          </tbody>
+        </table>
+        <div data-mob style="display:flex;flex-direction:column;gap:10px;padding:0 10px 4px">
+          <sc-for list="{{ rateRows }}" as="r" hint-placeholder-count="4">
+            <div style="padding:12px 0;border-bottom:1px solid var(--color-divider)">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:7px">
+                <span style="font:500 14.5px var(--font-heading)">{{ r.item }}</span>
+                <span class="{{ r.tagClass }}" style="white-space:nowrap">{{ r.status }}</span>
+              </div>
+              <div style="display:flex;gap:22px;font-size:13px">
+                <span><span class="text-muted" data-en="You buy ">Kamu beli </span>{{ r.buy }}</span>
+                <span><span class="text-muted" data-en="You sell ">Kamu jual </span>{{ r.sell }}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <p style="margin:12px 10px 8px;font-size:11.5px;color:color-mix(in srgb,var(--color-text) 45%,transparent)" data-en="Rate can change any time — confirm on WhatsApp before transferring.">Rate bisa berubah kapan saja — konfirmasi dulu via WhatsApp sebelum transfer.</p>
+      </div>
+      <div class="card elev-sm" style="padding:18px;gap:13px">
+        <div class="card-kicker" data-en="Calculator">Kalkulator</div>
+        <div class="card-title" data-en="Count it before you chat">Hitung dulu sebelum chat</div>
+        <div class="seg" style="width:100%">
+          <label class="seg-opt" onClick="{{ setBuy }}" style="flex:1;justify-content:center;{{ buyStyle }}" data-en="I buy">Saya Beli</label>
+          <label class="seg-opt" onClick="{{ setSell }}" style="flex:1;justify-content:center;{{ sellStyle }}" data-en="I sell">Saya Jual</label>
+        </div>
+        <div style="display:flex;gap:10px">
+          <div class="field" style="flex:1"><label data-en="Amount">Jumlah</label><input class="input" type="number" min="0" value="{{ qty }}" onChange="{{ setQty }}"></div>
+          <div class="field" style="width:100px"><label data-en="Unit">Satuan</label>
+            <select class="input" value="{{ unit }}" onChange="{{ setUnit }}"><option value="DL">DL</option><option value="BGL">BGL</option></select>
+          </div>
+        </div>
+        <div style="padding-top:6px;border-top:1px solid var(--color-divider)">
+          <div style="font-size:11px;color:color-mix(in srgb,var(--color-text) 50%,transparent)" data-en="Estimated total">Estimasi total</div>
+          <div style="font:500 29px var(--font-heading);letter-spacing:-.02em;color:var(--color-accent)">{{ total }}</div>
+          <div style="font-size:11px;color:color-mix(in srgb,var(--color-text) 45%,transparent)">{{ breakdown }}</div>
+        </div>
+        <a class="btn btn-primary btn-block" href="{{ calcWa }}" target="_blank" data-en="Order this on WhatsApp"><img src="uploads/whatsapp.png" style="width:16px;height:16px;flex:none">Order ini via WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="kenapa" style="padding:80px 0 0">
+    <h6 style="color:var(--color-accent);margin:0 0 12px" data-en="Why itemgti?">Kenapa Harus itemgti?</h6>
+    <h2 data-h2 style="margin:0 0 26px;letter-spacing:-.025em;max-width:24ch" data-en="Six reasons people keep coming back.">Enam alasan kamu bakal balik lagi.</h2>
+    <div data-cols style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+      <div class="card elev-sm" style="padding:20px;gap:10px" style-hover="box-shadow:var(--shadow-md)">
+        <div style="display:flex;align-items:center;gap:11px">
+          <div style="width:36px;height:36px;border-radius:10px;background:var(--color-accent-900);display:grid;place-items:center;color:var(--color-accent-300);flex:none">
+            <span style="font-size:19px;line-height:1">✅</span>
+          </div>
+          <div class="card-title" style="margin:0" data-en="Trusted">Terpercaya</div>
+        </div>
+        <p class="card-body" data-en="Over a million transactions handled since we opened in 2021 — check our reviews, and plenty more on Instagram @itemgtii.">Kami sudah menghandle lebih dari jutaan transaksi karena store kami berdiri dari tahun 2021. Bisa kamu lihat dari testi kami, lebih banyak lagi di Instagram @itemgtii.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px"><span class="tag tag-neutral" style="white-space:nowrap">Est. 2021</span><span class="tag tag-neutral" style="white-space:nowrap">1jt+ transaksi</span></div>
+      </div>
+      <div class="card elev-sm" style="padding:20px;gap:10px" style-hover="box-shadow:var(--shadow-md)">
+        <div style="display:flex;align-items:center;gap:11px">
+          <div style="width:36px;height:36px;border-radius:10px;background:var(--color-accent-900);display:grid;place-items:center;color:var(--color-accent-300);flex:none">
+            <span style="font-size:19px;line-height:1">⚡</span>
+          </div>
+          <div class="card-title" style="margin:0" data-en="Fast replies">Respon Cepat</div>
+        </div>
+        <p class="card-body" data-en="Your chat gets answered in 1–2 minutes, and DL / BGL sending is processed in under a minute.">Chat kamu dibales kurang dari 1–2 menit, dan kirim DL / BGL diproses di bawah 1 menit.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px"><span class="tag tag-neutral" style="white-space:nowrap">Balas 1–2 menit</span><span class="tag tag-neutral" style="white-space:nowrap">Kirim &lt;1 menit</span></div>
+      </div>
+      <div class="card elev-sm" style="padding:20px;gap:10px" style-hover="box-shadow:var(--shadow-md)">
+        <div style="display:flex;align-items:center;gap:11px">
+          <div style="width:36px;height:36px;border-radius:10px;background:var(--color-accent-900);display:grid;place-items:center;color:var(--color-accent-300);flex:none">
+            <span style="font-size:19px;line-height:1">⏰</span>
+          </div>
+          <div class="card-title" style="margin:0" data-en="Online 07.00 – 02.00 WIB">Online 07.00 – 02.00 WIB</div>
+        </div>
+        <p class="card-body" data-en="We are on almost all day. Order in the morning or past midnight — someone still answers.">Tim kami jaga hampir sepanjang hari. Mau order pagi atau tengah malam, tetap ada yang balas.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px"><span class="tag tag-neutral" style="white-space:nowrap">19 jam / hari</span></div>
+      </div>
+      <div class="card elev-sm" style="padding:20px;gap:10px" style-hover="box-shadow:var(--shadow-md)">
+        <div style="display:flex;align-items:center;gap:11px">
+          <div style="width:36px;height:36px;border-radius:10px;background:var(--color-accent-900);display:grid;place-items:center;color:var(--color-accent-300);flex:none">
+            <span style="font-size:19px;line-height:1">🔒</span>
+          </div>
+          <div class="card-title" style="margin:0" data-en="Always-updated, lowest price">Harga Update &amp; Ter-Murah</div>
+        </div>
+        <p class="card-body" data-en="Our buy &amp; sell rates are updated constantly, and we make sure they are the best around.">Rate jual &amp; beli kami di-update terus dan kami pastikan jadi harga terbaik yang pernah ada.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px"><span class="tag tag-neutral" style="white-space:nowrap">Update harian</span></div>
+      </div>
+      <div class="card elev-sm" style="padding:20px;gap:10px" style-hover="box-shadow:var(--shadow-md)">
+        <div style="display:flex;align-items:center;gap:11px">
+          <div style="width:36px;height:36px;border-radius:10px;background:var(--color-accent-900);display:grid;place-items:center;color:var(--color-accent-300);flex:none">
+            <span style="font-size:19px;line-height:1">🤝</span>
+          </div>
+          <div class="card-title" style="margin:0" data-en="Price negotiable">Nego Harga</div>
+        </div>
+        <p class="card-body" data-en="Big deals can be negotiated. We are wide open to it — just chat us.">Transaksi besar bisa nego harga. Kami sangat terbuka untuk negosiasi, tinggal chat aja.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px"><span class="tag tag-neutral" style="white-space:nowrap">Nominal besar</span></div>
+      </div>
+      <div class="card elev-sm" style="padding:20px;gap:10px" style-hover="box-shadow:var(--shadow-md)">
+        <div style="display:flex;align-items:center;gap:11px">
+          <div style="width:36px;height:36px;border-radius:10px;background:var(--color-accent-900);display:grid;place-items:center;color:var(--color-accent-300);flex:none">
+            <span style="font-size:19px;line-height:1">🛒</span>
+          </div>
+          <div class="card-title" style="margin:0" data-en="Every payment method">Ready Semua Pembayaran</div>
+        </div>
+        <p class="card-body" data-en="QRIS, e-wallets, Indonesian banks, Malaysian banks and crypto — all accepted.">QRIS, E-Wallet, Bank Indonesia, Bank Malaysia dan juga Crypto — semua kami terima.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px"><span class="tag tag-neutral" style="white-space:nowrap">QRIS</span><span class="tag tag-neutral" style="white-space:nowrap">🇮🇩 Bank &amp; E-Wallet</span><span class="tag tag-neutral" style="white-space:nowrap">🇲🇾 Malaysia</span><span class="tag tag-neutral" style="white-space:nowrap">Crypto</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cara" style="padding:80px 0 0">
+    <h6 style="color:var(--color-accent);margin:0 0 12px" data-en="How it works">Cara Transaksi</h6>
+    <h2 data-h2 style="margin:0 0 26px;letter-spacing:-.025em" data-en="Four steps, done in minutes.">Empat langkah, kelar dalam menit.</h2>
+    <div data-cols style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+      <div class="card elev-sm" style="padding:18px;gap:8px">
+        <div style="font:500 22px var(--font-heading);color:var(--color-accent)">01</div>
+        <div class="card-title" data-en="Check the rate here">Cek rate di web</div>
+        <p class="card-body" data-en="Open the rate table, hitung pakai kalkulator, and you already know the total.">Buka tabel rate, hitung pakai kalkulator, kamu langsung tahu totalnya.</p>
+      </div>
+      <div class="card elev-sm" style="padding:18px;gap:8px">
+        <div style="font:500 22px var(--font-heading);color:var(--color-accent)">02</div>
+        <div class="card-title" data-en="Chat us on WhatsApp">Chat kami di WhatsApp</div>
+        <p class="card-body" data-en="Tell us the amount and your GrowID / world. Replies in 1–2 minutes.">Sebutin nominal dan GrowID / world kamu. Dibales 1–2 menit.</p>
+      </div>
+      <div class="card elev-sm" style="padding:18px;gap:8px">
+        <div style="font:500 22px var(--font-heading);color:var(--color-accent)">03</div>
+        <div class="card-title" data-en="Pay first">Bayar duluan</div>
+        <p class="card-body" data-en="QRIS, e-wallet, bank or crypto — whichever you prefer. No minimum order.">QRIS, e-wallet, bank atau crypto, terserah kamu. Tidak ada minimal transaksi.</p>
+      </div>
+      <div class="card elev-sm" style="padding:18px;gap:8px">
+        <div style="font:500 22px var(--font-heading);color:var(--color-accent)">04</div>
+        <div class="card-title" data-en="DL / BGL sent">DL / BGL dikirim</div>
+        <p class="card-body" data-en="Under a minute for DL &amp; BGL; 5–20 minutes for accounts.">Kurang dari 1 menit untuk DL &amp; BGL, 5–20 menit untuk akun.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="katalog" style="padding:80px 0 0">
+    <div style="display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px">
+      <div>
+        <h6 style="color:var(--color-accent);margin:0 0 12px" data-en="Account catalogue">Katalog Akun Ready</h6>
+        <h2 data-h2 style="margin:0" data-en="Some of the accounts ready now.">Sebagian akun yang ready sekarang.</h2>
+      </div>
+      <a class="btn btn-secondary" href="Katalog.dc.html" data-en="See all accounts →">Lihat semua akun →</a>
+    </div>
+    <div data-cols style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+      <sc-for list="{{ teaser }}" as="a" hint-placeholder-count="3">
+        <a href="Katalog.dc.html" style="border-radius:var(--radius-md);overflow:hidden;background:var(--color-surface);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;color:var(--color-text)" style-hover="box-shadow:var(--shadow-md)">
+          <div style="position:relative;height:196px">
+            <span style="position:absolute;inset:0;background-color:#101a2a;background-size:cover;background-position:center;background-image:{{ a.photoCss }}"></span>
+            <div style="position:absolute;inset:0;background:linear-gradient(to top,#121c2e 4%,transparent 58%)"></div>
+            <div style="position:absolute;left:12px;top:12px"><span class="{{ a.tagClass }}" style="white-space:nowrap">{{ a.status }}</span></div>
+            <div style="position:absolute;left:13px;bottom:9px;font:400 22px Silkscreen,monospace">{{ a.code }}</div>
+          </div>
+          <div style="padding:14px 15px 15px;display:flex;align-items:end;justify-content:space-between;gap:10px">
+            <div>
+              <div style="font:500 19px var(--font-heading)">{{ a.price }}</div>
+              <div style="font-size:10.5px;color:color-mix(in srgb,var(--color-text) 48%,transparent)">{{ a.alt }}</div>
+            </div>
+            <span style="font-size:12px;color:var(--color-accent)" data-en="Detail →">Detail →</span>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="testimoni" style="padding:80px 0 0">
+    <div style="display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:24px">
+      <div>
+        <h6 style="color:var(--color-accent);margin:0 0 12px" data-en="Reviews">Testimoni DL &amp; BGL</h6>
+        <h2 data-h2 style="margin:0;letter-spacing:-.025em" data-en="20 chat screenshots from real buyers.">20 screenshot chat dari pembeli asli.</h2>
+      </div>
+      <a class="btn btn-ghost" href="{{ igLink }}" target="_blank" data-en="More on @itemgtii →">Lebih banyak di @itemgtii →</a>
+    </div>
+    <div style="overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 50px,#000 calc(100% - 50px),transparent)">
+      <div style="display:flex;gap:12px;width:max-content;animation:itg-marquee 80s linear infinite" style-hover="animation-play-state:paused">
+        <sc-for list="{{ testis }}" as="t" hint-placeholder-count="10">
+          <div style="width:168px;flex:none;border-radius:var(--radius-md);overflow:hidden;background:var(--color-surface);box-shadow:var(--shadow-sm);cursor:pointer" onClick="{{ t.open }}" style-hover="box-shadow:var(--shadow-md)">
+            <div style="position:relative">
+              <span style="display:block;width:100%;height:250px;background-color:#101a2a;background-size:cover;background-position:top center;background-image:{{ t.imgCss }}"></span>
+              <div style="position:absolute;right:8px;top:8px"><span class="tag tag-accent" style="font-size:10px;white-space:nowrap">{{ t.amount }}</span></div>
+            </div>
+            <div style="padding:10px 11px 12px">
+              <div style="font:500 12.5px var(--font-heading)">{{ t.name }}</div>
+              <div style="color:var(--color-accent);font-size:10.5px;letter-spacing:.14em">★★★★★</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:80px 0 0">
+    <div data-cols style="border-radius:var(--radius-lg);background:linear-gradient(115deg,var(--color-section) 0%,#16324a 55%,#121c2e 100%);padding:30px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;box-shadow:var(--shadow-sm)">
+      <div>
+        <h6 style="color:var(--color-accent-300);margin:0 0 8px" data-en="Rate channel">Saluran Rate</h6>
+        <div style="font:400 19px Silkscreen,monospace;line-height:1.35;margin-bottom:8px" data-en="Get DL &amp; BGL rate updates first.">Dapat pemberitahuan RATE DL &amp; BGL paling awal.</div>
+        <p style="margin:0;max-width:52ch;font-size:13.5px;color:color-mix(in srgb,var(--color-text) 68%,transparent)" data-en="Join our WhatsApp and Instagram channels — rate changes and giveaways get posted there first.">Join saluran WhatsApp dan Instagram kami. Perubahan rate dan giveaway diumumkan di sana lebih dulu.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-secondary" href="{{ chIg }}" target="_blank" style="padding:11px 18px;background:color-mix(in srgb,var(--color-text) 8%,transparent)">
+          <img src="uploads/instagram.png" style="width:18px;height:18px;flex:none">
+          Saluran IG
+        </a>
+        <a class="btn btn-primary" href="{{ chWa }}" target="_blank" style="padding:11px 18px">
+          <img src="uploads/whatsapp.png" style="width:18px;height:18px;flex:none">
+          Saluran WA
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding:80px 0 0">
+    <div style="display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px">
+      <div>
+        <h6 style="color:var(--color-accent);margin:0 0 12px">FAQ</h6>
+        <h2 data-h2 style="margin:0" data-en="The questions we get most.">Yang paling sering ditanya.</h2>
+      </div>
+      <a class="btn btn-secondary" href="FAQ.dc.html" data-en="All questions →">Lihat semua pertanyaan →</a>
+    </div>
+    <div data-cols style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+      <sc-for list="{{ faqTeaser }}" as="f" hint-placeholder-count="3">
+        <a href="FAQ.dc.html" class="card elev-sm" style="padding:18px;gap:8px;color:var(--color-text)" style-hover="box-shadow:var(--shadow-md)">
+          <div style="font:500 14.5px var(--font-heading)">{{ f.q }}</div>
+          <div style="font-size:12.5px;line-height:1.5;color:color-mix(in srgb,var(--color-text) 62%,transparent)">{{ f.short }}</div>
+          <div style="font-size:12px;color:var(--color-accent);margin-top:auto;padding-top:6px" data-en="Read the answer →">Baca jawabannya →</div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="tentang" style="padding:80px 0 0">
+    <div data-cols style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:40px;align-items:start">
+      <div>
+        <h6 style="color:var(--color-accent);margin:0 0 12px" data-en="About">Tentang itemgti</h6>
+        <h2 data-h2 style="margin:0 0 16px;letter-spacing:-.025em;max-width:26ch" data-en="A direct line to our team — nothing in between.">Jalur langsung ke tim kami, tanpa perantara.</h2>
+        <p style="max-width:62ch;font-size:15px;color:color-mix(in srgb,var(--color-text) 68%,transparent)" data-en="itemgti is a digital service providing direct transactions with our team for buying and selling DL &amp; BGL, Growtopia accounts, and anything else connected to Growtopia.">itemgti merupakan layanan digital yang menyediakan transaksi langsung dengan tim kami untuk kebutuhan jual beli DL &amp; BGL, akun Growtopia, dan juga hal-hal yang berhubungan langsung dengan Growtopia.</p>
+        <p style="max-width:62ch;font-size:15px;color:color-mix(in srgb,var(--color-text) 68%,transparent)" data-en="This website is our information centre and the official channel to reach itemgti. The contacts listed here are the only ones we use — anything else is not us.">Website ini adalah pusat informasi langsung dan jalur resmi buat kamu menghubungi itemgti. Kontak yang tercantum di sini satu-satunya kontak resmi kami.</p>
+        <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="{{ waLink }}" target="_blank" style="padding:11px 18px"><img src="uploads/whatsapp.png" style="width:17px;height:17px;flex:none">WhatsApp · {{ waPretty }}</a>
+          <a class="btn btn-secondary" href="{{ igLink }}" target="_blank" style="padding:11px 18px"><img src="uploads/instagram.png" style="width:17px;height:17px;flex:none">Instagram · @{{ ig }}</a>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-sm)">
+          <img src="uploads/aset-1786107794224-i0i4.jpeg" style="width:100%;height:280px;object-fit:cover">
+        </div>
+        <div class="card elev-sm" style="padding:16px;gap:9px">
+          <div style="display:flex;justify-content:space-between;font-size:12px"><span class="text-muted" data-en="Hours">Jam operasional</span><span>{{ hours }}</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px"><span class="text-muted" data-en="Since">Berdiri</span><span>2021</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px"><span class="text-muted" data-en="Payments">Pembayaran</span><span>QRIS · E-Wallet · Bank · Crypto</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:70px 0 0">
+    <div style="border-radius:var(--radius-lg);padding:34px;background:var(--color-surface);box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap">
+      <div>
+        <div style="font:400 22px Silkscreen,monospace;line-height:1.3" data-en="Ready to deal? Chat us now.">Siap transaksi? Chat kami sekarang.</div>
+        <div style="font-size:13px;color:color-mix(in srgb,var(--color-text) 55%,transparent);margin-top:5px" data-en="No minimum transaction — new customers very welcome.">Tidak ada minimal transaksi — customer baru sangat kami terima.</div>
+      </div>
+      <a class="btn btn-primary" href="{{ waLink }}" target="_blank" style="padding:13px 24px;font-size:15px" data-en="Chat on WhatsApp"><img src="uploads/whatsapp.png" style="width:18px;height:18px;flex:none">Chat WhatsApp</a>
+    </div>
+  </section>
+
+  <footer style="margin-top:70px;padding:24px 0 40px;border-top:1px solid var(--color-divider);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:11.5px;color:color-mix(in srgb,var(--color-text) 45%,transparent)">
+    <span>© 2026 itemgti — Jual &amp; Beli DL / BGL Growtopia</span>
+    <span style="display:flex;gap:16px;flex-wrap:wrap">
+      <a href="{{ igLink }}" target="_blank">Instagram @{{ ig }}</a>
+      <a href="{{ chWa }}" target="_blank" data-en="WA channel">Saluran WhatsApp</a>
+      <a href="{{ chIg }}" target="_blank" data-en="IG channel">Saluran Instagram</a>
+    </span>
+  </footer>
+</main>
+
+<a data-mob href="{{ waLink }}" target="_blank" style="position:sticky;bottom:0;z-index:45;display:flex;align-items:center;justify-content:center;gap:9px;padding:16px;background:var(--color-accent-900);color:var(--color-accent-200);border-top:1px solid var(--color-accent);font:500 15px var(--font-heading)">
+  <img src="uploads/whatsapp.png" style="width:19px;height:19px;flex:none">
+  <span data-en="Chat itemgti on WhatsApp">Chat itemgti di WhatsApp</span>
+</a>
+
+</div>
+
+<a data-desk href="{{ waLink }}" target="_blank" style="position:fixed;right:24px;bottom:24px;z-index:50;display:flex;align-items:center;gap:9px;padding:12px 17px;border-radius:99px;background:var(--color-surface);color:var(--color-accent);border:1px solid var(--color-accent);box-shadow:var(--shadow-md);font:500 13.5px var(--font-heading)" style-hover="background:color-mix(in srgb,var(--color-accent) 14%,var(--color-surface))">
+  <img src="uploads/whatsapp.png" style="width:18px;height:18px;flex:none">
+  <span data-en="Chat us">Chat Kami</span>
+</a>
+
+<sc-if value="{{ modal }}">
+<div class="dialog-backdrop" style="z-index:80" onClick="{{ closeModal }}">
+  <div class="dialog" style="width:min(520px,100%)" onClick="{{ stop }}">
+    <div class="card-kicker">{{ modal.kicker }}</div>
+    <div class="dialog-title">{{ modal.title }}</div>
+    <div class="dialog-body" style="white-space:pre-line">{{ modal.body }}</div>
+    <div style="height:1px;background:var(--color-divider)"></div>
+    <div style="display:flex;justify-content:space-between;font-size:13px"><span class="text-muted">{{ modal.metaLabel }}</span><span>{{ modal.meta }}</span></div>
+    <div class="dialog-actions">
+      <button class="btn btn-secondary" onClick="{{ closeModal }}">{{ modal.close }}</button>
+      <a class="btn btn-primary" href="{{ modal.cta1href }}" target="_blank">{{ modal.cta1 }}</a>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+const KEY = 'itemgti_admin_v1';
+const PHOTO = 'uploads/akun_foto-1786113505234-b2xk.jpeg';
+const TESTI_IMG = 'uploads/aset-1786107794218-h6tz.jpeg';
+
+const DEFAULTS = {
+  status: 'online',
+  hours: '07.00–02.00 WIB',
+  promo: 'Rate hari ini sudah update — cek tabel rate atau chat langsung.',
+  banners: ['', '', '', '', ''],
+  testis: [],
+  wa: '62895385024325',
+  ig: 'itemgtii',
+  chWa: 'https://whatsapp.com/channel/0029Vav90F46mYPKHVHGZb33',
+  chIg: 'https://www.instagram.com/channel/AbY7RtLZImZBcYSF/',
+  rates: { dlBuy: 335, dlSell: 326, bglBuy: 33500, bglSell: 32600 },
+  payments: ['QRIS', 'DANA', 'OVO', 'GoPay', 'ShopeePay', 'BCA', 'BRI', 'Mandiri', 'SeaBank', 'Touch n Go', 'Maybank', 'USDT', 'BTC'],
+  accounts: [
+    { code: 'A7217', price: 130000, status: 'Ready', specs: ['Login Growtopia Legacy', 'Ready Change Email', 'Ready Change Name'], note: 'Bisa tuker tambah, harga bisa less kalau ambil lebih dari satu.' },
+    { code: 'A7218', price: 285000, status: 'Ready', specs: ['Login Growtopia Legacy', 'Ready Change Email', 'Ready Change Name'], note: 'Akun bersih, tanpa ban record. Bisa tuker tambah.' },
+    { code: 'A7205', price: 640000, status: 'Sold', specs: ['Login Growtopia Legacy', 'Ready Change Email', 'Ready Change Name'], note: 'Sudah terjual — akun sejenis bisa kami carikan, chat aja.' }
+  ],
+  faq: [
+    { q: 'Aman gak kalau bayar duluan?', a: 'Aman. Store kami berdiri dari 2021 dan sudah menghandle lebih dari jutaan transaksi. Bukti testi bisa kamu lihat di website ini dan lebih banyak lagi di Instagram @itemgtii.' },
+    { q: 'Minimal transaksi berapa?', a: 'Kami tidak ada minimal transaksi, baik jual maupun beli. Kami sangat terbuka dengan customer baru, jadi jangan ragu untuk transaksi.' },
+    { q: 'Berapa lama prosesnya?', a: 'Untuk pengiriman dan penjualan DL kami pastikan diproses kurang dari 1 menit.\nUntuk jual/beli akun prosesnya hanya 5–20 menit.' },
+    { q: 'Bisa nego harga?', a: 'Bisa banget kalau kamu transaksi dengan nominal besar. Kami sangat terbuka untuk negosiasi harga.' },
+    { q: 'Metode pembayaran apa saja?', a: 'QRIS, E-Wallet (DANA, OVO, GoPay, ShopeePay), transfer Bank Indonesia (BCA, BRI, Mandiri, SeaBank), Bank Malaysia (Touch n Go, Maybank) dan juga Crypto (USDT, BTC).' },
+    { q: 'Cara jual akun ke itemgti?', a: 'Chat WhatsApp kami, kirim detail akun dan screenshot isinya. Setelah harga sepakat, prosesnya 5–20 menit dan dana langsung kami transfer.' },
+    { q: 'Jasa midman biayanya berapa?', a: 'Untuk jasa ini kamu bisa langsung chat kami saja, karena setiap jumlah bisa berbeda ratenya — yang tentunya bersahabat.' }
+  ]
+};
+const FAQ_EN = [
+  { q: 'Is it safe to pay first?', a: 'It is. We have been running since 2021 and handled over a million transactions. Reviews are on this page and many more on Instagram @itemgtii.' },
+  { q: 'Is there a minimum order?', a: 'No minimum at all, buying or selling. New customers are very welcome.' },
+  { q: 'How long does it take?', a: 'DL sending and buying is processed in under 1 minute.\nAccount deals take 5–20 minutes.' },
+  { q: 'Can I negotiate?', a: 'Absolutely, for larger amounts we are wide open to negotiating.' },
+  { q: 'Which payment methods?', a: 'QRIS, e-wallets, Indonesian banks (BCA, BRI, Mandiri, SeaBank), Malaysian banks (Touch n Go, Maybank) and crypto (USDT, BTC).' },
+  { q: 'How do I sell an account?', a: 'Chat us on WhatsApp with the account details and screenshots. Once the price is agreed it takes 5–20 minutes and we transfer right away.' },
+  { q: 'What is the midman fee?', a: 'Just chat us — the rate depends on the amount, and it is always friendly.' }
+];
+
+const NAMES = ['Rizky A.','Dimas P.','Fahri N.','Yoga S.','Bagas W.','Nabil R.','Alvin K.','Reza M.','Galih T.','Hendra L.','Iqbal F.','Julian D.','Kevin A.','Lukman H.','Maulana Z.','Naufal B.','Oscar P.','Putra E.','Qori S.','Raka V.'];
+const CITIES = ['Jakarta','Bandung','Surabaya','Medan','Semarang','Makassar','Depok','Bekasi','Malang','Palembang','Bogor','Yogyakarta','Denpasar','Solo','Batam','Pekanbaru','Samarinda','Manado','Padang','Cirebon'];
+const AMOUNTS = ['25 DL','1 BGL','120 DL','3 BGL','60 DL','2 BGL','200 DL','40 DL','5 BGL','15 DL','80 DL','1 BGL','300 DL','10 DL','4 BGL','55 DL','90 DL','2 BGL','35 DL','150 DL'];
+const T_ID = ['Fast banget, 2 menit langsung masuk.','Rate paling enak sejauh ini, aman.','Chat dibales cepet, prosesnya rapi.','Udah langganan, nggak pernah kecewa.','Nego dikasih, mantap ownernya.','Transfer duluan tetep aman, terpercaya.','Take donation box lancar, thanks!','Midman-nya jelas, dua pihak enak.','Bayar QRIS gampang banget.','Jam 1 pagi masih dilayani, gokil.','Akun sesuai deskripsi, no drama.','Beli BGL langsung dikirim, cepat.','Sudah 5x transaksi, selalu aman.','Adminnya sabar jelasin ke pemula.','Harga update terus, transparan.','Proses di bawah 1 menit, gila cepetnya.','Recommended buat nominal besar.','Data akun diserahin lengkap semua.','Dari 2022 langganan di sini.','Best store buat jual DL.'];
+const T_EN = ['Super fast, in within 2 minutes.','Best rate so far, and safe.','Quick replies, tidy process.','Regular customer, never let down.','Got a nego, great owner.','Paid first and still safe — trusted.','Donation box take went smooth, thanks!','Clear midman terms, good for both.','QRIS payment was so easy.','Served at 1am, insane service.','Account matched the listing exactly.','Bought BGL, delivered instantly.','5 deals in, always safe.','Admin patiently explained everything.','Rates always updated, transparent.','Under a minute — crazy fast.','Recommended for big amounts.','Full account data handed over.','Been buying here since 2022.','Best store to sell DL.'];
+
+class Component extends DCLogic {
+  state = { showGate: true, lang: 'id', menuOpen: false, statusOpen: false, slide: 0,
+    qty: 100, unit: 'DL', mode: 'buy', filter: 'all', q: '', faqOpen: 0, modal: null, data: DEFAULTS };
+
+  componentDidMount() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) this.setState({ data: Object.assign({}, DEFAULTS, JSON.parse(raw)) });
+    } catch (e) {}
+    this.timer = setInterval(() => this.setState(s => ({ slide: (s.slide + 1) % 5 })), 5200);
+    this.applyLang();
+  }
+  componentDidUpdate() { this.applyLang(); }
+  componentWillUnmount() { clearInterval(this.timer); }
+
+  applyLang() {
+    const en = this.state.lang === 'en';
+    document.querySelectorAll('[data-en]').forEach(el => {
+      if (el.dataset.idText === undefined) el.dataset.idText = el.textContent;
+      const next = en ? el.dataset.en : el.dataset.idText;
+      if (el.textContent !== next) el.textContent = next;
+    });
+    document.querySelectorAll('[data-en-ph]').forEach(el => {
+      if (el.dataset.idPh === undefined) el.dataset.idPh = el.placeholder || '';
+      const next = en ? el.dataset.enPh : el.dataset.idPh;
+      if (el.placeholder !== next) el.placeholder = next;
+    });
+  }
+
+  rp(n) { return 'Rp ' + Math.round(n).toLocaleString('id-ID'); }
+  num(n) { return Math.round(n).toLocaleString('id-ID'); }
+  segStyle(on) { return on ? 'color:var(--color-accent);box-shadow:inset 0 0 0 1px var(--color-accent)' : ''; }
+
+  renderVals() {
+    const s = this.state, d = s.data, en = s.lang === 'en';
+    const r = d.rates;
+    const unitRate = s.unit === 'DL' ? (s.mode === 'buy' ? r.dlBuy : r.dlSell) : (s.mode === 'buy' ? r.bglBuy : r.bglSell);
+    const qty = Number(s.qty) || 0;
+    const waBase = 'https://wa.me/' + d.wa;
+    const online = d.status === 'online';
+
+    const rateRows = [
+      { item: '1 Diamond Lock (DL)', buy: this.rp(r.dlBuy), sell: this.rp(r.dlSell), status: en ? 'Ready' : 'Stok ready', tagClass: 'tag tag-accent' },
+      { item: '1 Blue Gem Lock (BGL)', buy: this.rp(r.bglBuy), sell: this.rp(r.bglSell), status: en ? 'Ready' : 'Stok ready', tagClass: 'tag tag-accent' },
+      { item: en ? 'Midman service' : 'Jasa Midman', buy: '—', sell: en ? 'Chat for rate' : 'Chat untuk rate', status: en ? 'Open' : 'Buka', tagClass: 'tag tag-outline' },
+      { item: en ? 'BGL Donation Box take' : 'Take BGL Donation Box', buy: '—', sell: en ? 'Chat first' : 'Chat dulu', status: en ? 'Open' : 'Buka', tagClass: 'tag tag-outline' }
+    ];
+
+    const list = d.accounts
+      .filter(a => s.filter === 'all' || a.status.toLowerCase() === s.filter)
+      .filter(a => !s.q || (a.code + ' ' + (a.note || '')).toLowerCase().includes(s.q.toLowerCase()));
+    const shown = list.map(a => {
+      const dl = Math.round(a.price / r.dlBuy);
+      return {
+        code: a.code, photoCss: 'url("' + (a.photo || PHOTO) + '")', price: this.rp(a.price),
+        alt: (en ? 'or ' : 'atau ') + this.num(dl) + ' DL · can less',
+        specs: (a.specs || []).map(x => ({ label: x })),
+        status: a.status === 'Ready' ? 'Ready ✅' : 'Sold',
+        tagClass: a.status === 'Ready' ? 'tag tag-accent' : 'tag tag-neutral',
+        open: () => this.setState({ modal: {
+          kicker: 'Code ' + a.code + ' · ' + a.status,
+          title: (en ? 'Account ' : 'Akun ') + a.code + ' — ' + this.rp(a.price),
+          body: (a.specs || []).map(x => '✓ ' + x).join('\n') + '\n\n' + (a.note || '') + '\n' + (en ? 'Or pay in DL: about ' : 'Atau bayar pakai DL: sekitar ') + this.num(dl) + ' DL.',
+          metaLabel: 'Status', meta: a.status === 'Ready' ? (en ? 'Ready — can less' : 'Ready — bisa less') : (en ? 'Sold out' : 'Sudah terjual'),
+          close: en ? 'Close' : 'Tutup', cta1: en ? 'Order on WhatsApp' : 'Order via WhatsApp',
+          cta1href: waBase + '?text=' + encodeURIComponent('Halo itemgti, saya minat akun ' + a.code + ' (' + this.rp(a.price) + ')')
+        } })
+      };
+    });
+
+    const shots = (d.testis || []);
+    const testiBase = NAMES.map((n, i) => ({
+      imgCss: 'url("' + (shots.length ? shots[i % shots.length] : TESTI_IMG) + '")', name: n, amount: AMOUNTS[i],
+      open: () => this.setState({ modal: {
+        kicker: (en ? 'Review ' : 'Testimoni ') + (i + 1) + '/20',
+        title: n + ' · ' + AMOUNTS[i],
+        body: (en ? T_EN[i] : T_ID[i]) + '\n\n' + (en ? 'From ' : 'Dari ') + CITIES[i] + '. ' + (en ? 'Screenshots can be replaced from the admin page.' : 'Screenshot bisa kamu ganti dari halaman admin.'),
+        metaLabel: en ? 'City' : 'Kota', meta: CITIES[i],
+        close: en ? 'Close' : 'Tutup', cta1: en ? 'See on Instagram' : 'Lihat di Instagram',
+        cta1href: 'https://instagram.com/' + d.ig } })
+    }));
+
+    const faqSrc = en ? FAQ_EN : (d.faq || DEFAULTS.faq);
+    const faqs = faqSrc.map((f, i) => ({
+      q: f.q, a: f.a, open: s.faqOpen === i, sign: s.faqOpen === i ? '−' : '+',
+      toggle: () => this.setState({ faqOpen: s.faqOpen === i ? -1 : i })
+    }));
+
+    return {
+      showGate: s.showGate,
+      pickId: () => this.setState({ lang: 'id', showGate: false }),
+      pickEn: () => this.setState({ lang: 'en', showGate: false }),
+      segIdStyle: this.segStyle(s.lang === 'id'), segEnStyle: this.segStyle(s.lang === 'en'),
+      statusOpen: s.statusOpen,
+      toggleStatus: () => this.setState({ statusOpen: !s.statusOpen }),
+      statusTip: (online ? 'Online' : 'Offline') + ' · ' + (en ? 'open ' : 'buka ') + d.hours,
+      menuOpen: s.menuOpen, toggleMenu: () => this.setState({ menuOpen: !s.menuOpen }), closeMenu: () => this.setState({ menuOpen: false }),
+
+      statusText: online ? 'Online' : 'Offline',
+      statusDot: online ? '#7ef2a0' : 'var(--color-neutral-600)',
+      statusColor: online ? '#7ef2a0' : 'var(--color-neutral-500)',
+      hoursLabel: (en ? 'Open ' : 'Buka ') + d.hours,
+      heroStatus: (online ? 'Online' : 'Offline') + ' · ' + d.hours,
+      hours: d.hours,
+
+      waLink: waBase, igLink: 'https://instagram.com/' + d.ig, ig: d.ig,
+      waPretty: '0' + d.wa.slice(2, 5) + '-' + d.wa.slice(5, 9) + '-' + d.wa.slice(9),
+      chWa: d.chWa, chIg: d.chIg,
+
+      banners: [0, 1, 2, 3, 4].map(i => {
+        const src = (d.banners || [])[i] || '';
+        return { id: 'promo' + (i + 1), has: !!src, srcCss: src ? 'url("' + src + '")' : 'none', empty: !src, caption: i === 0 ? (d.promo || '') : '',
+          ph: 'Slot promo / giveaway ' + (i + 1) + ' — drop banner (1600×720)' };
+      }),
+      slideOffset: (-100 * s.slide) + '%',
+      dots: [0, 1, 2, 3, 4].map(i => ({ go: () => this.setState({ slide: i }), bg: i === s.slide ? 'var(--color-accent)' : 'color-mix(in srgb, var(--color-text) 25%, transparent)' })),
+
+      rateRows,
+      payments: (d.payments || []).map(p => ({ name: p })),
+
+      qty: s.qty, unit: s.unit,
+      setQty: e => this.setState({ qty: e.target.value }),
+      setUnit: e => this.setState({ unit: e.target.value }),
+      setBuy: () => this.setState({ mode: 'buy' }), setSell: () => this.setState({ mode: 'sell' }),
+      buyStyle: this.segStyle(s.mode === 'buy'), sellStyle: this.segStyle(s.mode === 'sell'),
+      total: this.rp(qty * unitRate),
+      breakdown: qty + ' ' + s.unit + ' × ' + this.rp(unitRate),
+      calcWa: waBase + '?text=' + encodeURIComponent('Halo itemgti, saya mau ' + (s.mode === 'buy' ? 'beli ' : 'jual ') + qty + ' ' + s.unit + ' (' + this.rp(qty * unitRate) + ')'),
+
+      teaser: shown.slice(0, 3),
+      faqTeaser: faqs.slice(0, 3).map(x => ({ q: x.q, short: x.a.split('\n')[0].slice(0, 96) + '…' })),
+
+      testis: testiBase.concat(testiBase),
+      faqs,
+
+      modal: s.modal, closeModal: () => this.setState({ modal: null }), stop: e => e.stopPropagation()
+    };
+  }
+}
+
+</script>
+</body>
+</html>

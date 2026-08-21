@@ -1,0 +1,66 @@
+// itemgti — Prisma schema (SQLite)
+// Arrays (specs, payments, banners) disimpan sebagai JSON string agar portabel di SQLite.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// Singleton (id selalu = 1) berisi konfigurasi toko yang diatur admin.
+model Settings {
+  id       Int    @id @default(1)
+  status   String @default("online") // "online" | "offline"
+  hours    String @default("07.00–02.00 WIB")
+  wa       String @default("62895385024325")
+  ig       String @default("itemgtii")
+  chWa     String @default("https://whatsapp.com/channel/0029Vav90F46mYPKHVHGZb33")
+  chIg     String @default("https://www.instagram.com/channel/AbY7RtLZImZBcYSF/")
+  promo    String @default("Rate hari ini sudah update — cek tabel rate atau chat langsung.")
+  dlBuy    Int    @default(335)
+  dlSell   Int    @default(326)
+  bglBuy   Int    @default(33500)
+  bglSell  Int    @default(32600)
+  payments String @default("[\"QRIS\",\"DANA\",\"OVO\",\"GoPay\",\"ShopeePay\",\"BCA\",\"BRI\",\"Mandiri\",\"SeaBank\",\"Touch n Go\",\"Maybank\",\"USDT\",\"BTC\"]")
+  banners  String @default("[\"\",\"\",\"\",\"\",\"\"]") // 5 slot path gambar
+
+  updatedAt DateTime @updatedAt
+}
+
+/// Akun Growtopia yang dijual (katalog).
+model Account {
+  id        Int      @id @default(autoincrement())
+  code      String
+  price     Int
+  status    String   @default("Ready") // "Ready" | "Sold"
+  specs     String   @default("[]")    // JSON array of string
+  note      String   @default("")
+  photo     String? // path gambar di /uploads
+  position  Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+/// Pertanyaan FAQ.
+model Faq {
+  id       Int    @id @default(autoincrement())
+  q        String
+  a        String
+  position Int    @default(0)
+}
+
+/// Screenshot testimoni.
+model Testimonial {
+  id       Int    @id @default(autoincrement())
+  image    String
+  position Int    @default(0)
+}
+
+/// Riwayat perubahan rate (untuk sidebar admin).
+model RateHistory {
+  id   Int      @id @default(autoincrement())
+  at   DateTime @default(now())
+  what String
+}

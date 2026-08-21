@@ -1,7 +1,16 @@
 {
   "permissions": {
     "allow": [
-      "Bash(npx --yes create-next-app@latest . --ts --tailwind --app --eslint --no-src-dir --import-alias \"@/*\" --use-npm --no-turbopack --yes)"
+      "Bash(npx --yes create-next-app@latest . --ts --tailwind --app --eslint --no-src-dir --import-alias \"@/*\" --use-npm --no-turbopack --yes)",
+      "Bash(npx prisma *)",
+      "Bash(node -e \"const p=require\\('./package.json'\\);console.log\\(JSON.stringify\\({dep:p.dependencies,dev:p.devDependencies},null,1\\)\\)\")",
+      "Bash(npm install *)",
+      "Bash(:)",
+      "Bash(docker version *)",
+      "Bash(docker compose *)",
+      "Bash(node -e \"const p=require\\('./node_modules/prisma/package.json'\\);console.log\\('bin:',JSON.stringify\\(p.bin\\)\\)\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" \"http://localhost:3000/uploads/account-1787277590245-9c701a4b.jpg\")",
+      "Bash(npm run *)"
     ]
   }
 }

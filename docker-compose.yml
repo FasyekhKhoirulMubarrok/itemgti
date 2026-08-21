@@ -1,0 +1,23 @@
+services:
+  web:
+    build: .
+    image: itemgti-web
+    container_name: itemgti-web
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      # SQLite disimpan di volume /data agar persisten antar restart/redeploy.
+      DATABASE_URL: "file:/data/prod.db"
+      # WAJIB diganti — rahasia penanda cookie session admin (min 32 karakter).
+      SESSION_SECRET: "${SESSION_SECRET:?set SESSION_SECRET di .env}"
+      # Hash password admin (base64). Buat dengan: node scripts/hash-password.mjs "pw"
+      ADMIN_PASSWORD_HASH: "${ADMIN_PASSWORD_HASH:?set ADMIN_PASSWORD_HASH di .env}"
+      NODE_ENV: "production"
+    volumes:
+      - itemgti-data:/data # database SQLite
+      - itemgti-uploads:/app/uploads # gambar upload dari admin (disajikan via /uploads/*)
+
+volumes:
+  itemgti-data:
+  itemgti-uploads:
