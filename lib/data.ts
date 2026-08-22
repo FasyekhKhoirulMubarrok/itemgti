@@ -4,6 +4,7 @@ import type {
   AccountDTO,
   FaqDTO,
   HistoryDTO,
+  ReviewDTO,
   SettingsDTO,
   TestimonialDTO,
 } from "./types";
@@ -66,6 +67,45 @@ export async function getTestimonials(): Promise<TestimonialDTO[]> {
     orderBy: [{ position: "asc" }, { id: "asc" }],
   });
   return rows.map((t) => ({ id: t.id, image: t.image }));
+}
+
+function toReviewDTO(r: {
+  id: number;
+  name: string;
+  rating: number;
+  service: string;
+  comment: string;
+  status: string;
+  createdAt: Date;
+}): ReviewDTO {
+  return {
+    id: r.id,
+    name: r.name,
+    rating: Math.min(5, Math.max(1, r.rating)),
+    service: r.service,
+    comment: r.comment,
+    status: r.status === "approved" ? "approved" : "pending",
+    createdAt: r.createdAt.toISOString(),
+  };
+}
+
+/** Ulasan yang sudah di-approve — untuk ditampilkan di website. */
+export async function getApprovedReviews(): Promise<ReviewDTO[]> {
+  const rows = await prisma.review.findMany({
+    where: { status: "approved" },
+    orderBy: { createdAt: "desc" },
+    take: 60,
+  });
+  return rows.map(toReviewDTO);
+}
+
+/** Semua ulasan (pending + approved) — untuk moderasi di admin. */
+export async function getAllReviews(): Promise<ReviewDTO[]> {
+  const rows = await prisma.review.findMany({
+    orderBy: { createdAt: "desc" },
+    take: 300,
+  });
+  return rows.map(toReviewDTO);
 }
 
 export async function getHistory(): Promise<HistoryDTO[]> {

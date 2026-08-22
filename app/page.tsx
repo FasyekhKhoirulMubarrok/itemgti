@@ -1,14 +1,21 @@
-import { getAccounts, getFaqs, getSettings, getTestimonials } from "@/lib/data";
+import {
+  getAccounts,
+  getApprovedReviews,
+  getFaqs,
+  getSettings,
+  getTestimonials,
+} from "@/lib/data";
 import HomeClient from "@/components/home/HomeClient";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [settings, accounts, faqs, testimonials] = await Promise.all([
+  const [settings, accounts, faqs, testimonials, reviews] = await Promise.all([
     getSettings(),
     getAccounts(),
     getFaqs(),
     getTestimonials(),
+    getApprovedReviews(),
   ]);
 
   // Teaser mengutamakan akun Ready lebih dulu.
@@ -22,6 +29,7 @@ export default async function HomePage() {
       accounts={sorted}
       faqs={faqs}
       testimonials={testimonials}
+      reviews={reviews}
     />
   );
 }

@@ -58,6 +58,20 @@ model Testimonial {
   position Int    @default(0)
 }
 
+/// Ulasan/review dari pengunjung. Masuk sebagai "pending", tampil di web
+/// setelah admin meng-approve dari panel moderasi.
+model Review {
+  id        Int      @id @default(autoincrement())
+  name      String
+  rating    Int      @default(5) // 1..5
+  service   String   @default("") // layanan yang diulas
+  comment   String
+  status    String   @default("pending") // "pending" | "approved"
+  createdAt DateTime @default(now())
+
+  @@index([status, createdAt])
+}
+
 /// Riwayat perubahan rate (untuk sidebar admin).
 model RateHistory {
   id   Int      @id @default(autoincrement())

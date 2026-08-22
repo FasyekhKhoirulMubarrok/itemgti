@@ -13,11 +13,18 @@ import WhyUs from "./WhyUs";
 import Steps from "./Steps";
 import CatalogTeaser from "./CatalogTeaser";
 import Testimonials from "./Testimonials";
+import Reviews from "./Reviews";
 import Channels from "./Channels";
 import FaqTeaser from "./FaqTeaser";
 import About from "./About";
 import Cta from "./Cta";
-import type { AccountDTO, FaqDTO, SettingsDTO, TestimonialDTO } from "@/lib/types";
+import type {
+  AccountDTO,
+  FaqDTO,
+  ReviewDTO,
+  SettingsDTO,
+  TestimonialDTO,
+} from "@/lib/types";
 
 const GATE_KEY = "itg_gate_seen";
 
@@ -26,11 +33,13 @@ export default function HomeClient({
   accounts,
   faqs,
   testimonials,
+  reviews,
 }: {
   settings: SettingsDTO;
   accounts: AccountDTO[];
   faqs: FaqDTO[];
   testimonials: TestimonialDTO[];
+  reviews: ReviewDTO[];
 }) {
   const { setLang } = useLang();
   const [gateOpen, setGateOpen] = useState(false);
@@ -61,6 +70,7 @@ export default function HomeClient({
         <Steps />
         <CatalogTeaser accounts={accounts} settings={settings} />
         <Testimonials settings={settings} testimonials={testimonials} />
+        <Reviews reviews={reviews} />
         <Channels settings={settings} />
         <FaqTeaser faqs={faqs} />
         <About settings={settings} />

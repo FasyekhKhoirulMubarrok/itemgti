@@ -8,11 +8,12 @@ import type {
   AccountDTO,
   FaqDTO,
   HistoryDTO,
+  ReviewDTO,
   SettingsDTO,
   TestimonialDTO,
 } from "@/lib/types";
 
-type Tab = "umum" | "rate" | "katalog" | "faq" | "bayar" | "media";
+type Tab = "umum" | "rate" | "katalog" | "faq" | "bayar" | "media" | "ulasan";
 const TABS: { id: Tab; label: string }[] = [
   { id: "umum", label: "Umum & Kontak" },
   { id: "rate", label: "Rate" },
@@ -20,6 +21,7 @@ const TABS: { id: Tab; label: string }[] = [
   { id: "faq", label: "FAQ" },
   { id: "bayar", label: "Pembayaran" },
   { id: "media", label: "Banner & Testi" },
+  { id: "ulasan", label: "Ulasan" },
 ];
 
 type EditAccount = AccountDTO & { _key: string };
@@ -49,12 +51,14 @@ export default function AdminClient({
   faqs: initFaqs,
   testimonials: initTestis,
   history: initHistory,
+  reviews: initReviews,
 }: {
   settings: SettingsDTO;
   accounts: AccountDTO[];
   faqs: FaqDTO[];
   testimonials: TestimonialDTO[];
   history: HistoryDTO[];
+  reviews: ReviewDTO[];
 }) {
   const router = useRouter();
   const keyRef = useRef(0);
@@ -69,6 +73,8 @@ export default function AdminClient({
   const [faqs, setFaqs] = useState<FaqDTO[]>(initFaqs);
   const [testis, setTestis] = useState<TestimonialDTO[]>(initTestis);
   const [history, setHistory] = useState<HistoryDTO[]>(initHistory);
+  const [reviews, setReviews] = useState<ReviewDTO[]>(initReviews);
+  const [busyReview, setBusyReview] = useState<number | null>(null);
 
   const [dirty, setDirty] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -133,6 +139,30 @@ export default function AdminClient({
     router.refresh();
   }
 
+  async function reviewAction(id: number, action: "approve" | "unapprove" | "delete") {
+    setBusyReview(id);
+    try {
+      const res = await fetch("/api/admin/reviews", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, action }),
+      });
+      if (!res.ok) throw new Error();
+      setReviews((list) =>
+        action === "delete"
+          ? list.filter((r) => r.id !== id)
+          : list.map((r) => (r.id === id ? { ...r, status: action === "approve" ? "approved" : "pending" } : r))
+      );
+      router.refresh();
+    } catch {
+      alert("Gagal memproses ulasan. Muat ulang halaman lalu coba lagi.");
+    } finally {
+      setBusyReview(null);
+    }
+  }
+
+  const pendingReviews = reviews.filter((r) => r.status === "pending").length;
+
   const counts: Record<Tab, string> = {
     umum: "",
     rate: "",
@@ -140,6 +170,7 @@ export default function AdminClient({
     faq: String(faqs.length),
     bayar: String(paymentsText.split("\n").filter((x) => x.trim()).length),
     media: String(testis.length),
+    ulasan: pendingReviews ? `${pendingReviews} baru` : String(reviews.length),
   };
 
   const online = settings.status === "online";
@@ -616,6 +647,97 @@ export default function AdminClient({
                     </button>
                   </div>
                 ))}
+              </div>
+            </div>
+          )}
+
+          {tab === "ulasan" && (
+            <div className="card elev-sm" style={{ padding: 22, gap: 14 }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, flexWrap: "wrap" }}>
+                <h6 style={{ color: "var(--color-accent)", margin: 0 }}>Ulasan Pengunjung</h6>
+                <span style={{ fontSize: 12, color: "color-mix(in srgb,var(--color-text) 55%,transparent)" }}>
+                  {pendingReviews} menunggu · {reviews.length - pendingReviews} tampil
+                </span>
+              </div>
+              <div style={{ fontSize: 12.5, color: "color-mix(in srgb,var(--color-text) 60%,transparent)", lineHeight: 1.55 }}>
+                Ulasan baru dari pengunjung masuk sebagai <b>Pending</b> dan belum tampil di website. Klik
+                <b> Approve</b> agar tampil, atau <b>Hapus</b> untuk membuang. Perubahan di sini langsung tersimpan
+                (tidak perlu tombol &ldquo;Simpan perubahan&rdquo;).
+              </div>
+
+              {reviews.length === 0 && (
+                <div style={{ fontSize: 12.5, color: "color-mix(in srgb,var(--color-text) 45%,transparent)" }}>
+                  Belum ada ulasan masuk.
+                </div>
+              )}
+
+              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                {reviews.map((r) => {
+                  const pending = r.status === "pending";
+                  const busy = busyReview === r.id;
+                  return (
+                    <div
+                      key={r.id}
+                      style={{
+                        padding: 14,
+                        borderRadius: "var(--radius-sm)",
+                        background: "color-mix(in srgb,var(--color-text) 4%,transparent)",
+                        border: pending ? "1px solid color-mix(in srgb,var(--color-warning) 45%,transparent)" : "1px solid transparent",
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: 8,
+                      }}
+                    >
+                      <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+                        <span style={{ fontFamily: "var(--font-heading),monospace", fontSize: 13 }}>{r.name}</span>
+                        <span style={{ color: "var(--color-accent)", fontSize: 12, letterSpacing: ".12em" }}>
+                          {"★".repeat(r.rating)}
+                          <span style={{ color: "color-mix(in srgb,var(--color-text) 22%,transparent)" }}>{"★".repeat(5 - r.rating)}</span>
+                        </span>
+                        {r.service && <span className="tag tag-neutral" style={{ fontSize: 10 }}>{r.service}</span>}
+                        <span
+                          className={pending ? "tag" : "tag tag-accent"}
+                          style={{
+                            fontSize: 10,
+                            marginLeft: "auto",
+                            ...(pending
+                              ? { background: "color-mix(in srgb,var(--color-warning) 18%,transparent)", color: "var(--color-warning)" }
+                              : {}),
+                          }}
+                        >
+                          {pending ? "Pending" : "Tampil"}
+                        </span>
+                      </div>
+                      <div style={{ fontSize: 13, lineHeight: 1.55, color: "color-mix(in srgb,var(--color-text) 82%,transparent)" }}>
+                        {r.comment}
+                      </div>
+                      <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                        <span style={{ fontSize: 11, color: "color-mix(in srgb,var(--color-text) 45%,transparent)", marginRight: "auto" }}>
+                          {whenLabel(r.createdAt)}
+                        </span>
+                        {pending ? (
+                          <button className="btn btn-primary" style={{ padding: "7px 14px" }} disabled={busy} onClick={() => reviewAction(r.id, "approve")}>
+                            {busy ? "…" : "Approve"}
+                          </button>
+                        ) : (
+                          <button className="btn btn-secondary" style={{ padding: "7px 14px" }} disabled={busy} onClick={() => reviewAction(r.id, "unapprove")}>
+                            {busy ? "…" : "Sembunyikan"}
+                          </button>
+                        )}
+                        <button
+                          className="btn btn-ghost"
+                          style={{ color: "var(--color-danger)", padding: "7px 12px" }}
+                          disabled={busy}
+                          onClick={() => {
+                            if (confirm("Hapus ulasan ini permanen?")) reviewAction(r.id, "delete");
+                          }}
+                        >
+                          Hapus
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           )}

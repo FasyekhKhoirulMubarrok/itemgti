@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { isLoggedIn } from "@/lib/auth";
 import {
   getAccounts,
+  getAllReviews,
   getFaqs,
   getHistory,
   getSettings,
@@ -22,13 +23,15 @@ export default async function AdminPage() {
     return <AdminLogin />;
   }
 
-  const [settings, accounts, faqs, testimonials, history] = await Promise.all([
-    getSettings(),
-    getAccounts(),
-    getFaqs(),
-    getTestimonials(),
-    getHistory(),
-  ]);
+  const [settings, accounts, faqs, testimonials, history, reviews] =
+    await Promise.all([
+      getSettings(),
+      getAccounts(),
+      getFaqs(),
+      getTestimonials(),
+      getHistory(),
+      getAllReviews(),
+    ]);
 
   return (
     <AdminClient
@@ -37,6 +40,7 @@ export default async function AdminPage() {
       faqs={faqs}
       testimonials={testimonials}
       history={history}
+      reviews={reviews}
     />
   );
 }

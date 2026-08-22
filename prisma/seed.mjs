@@ -24,6 +24,15 @@ const FAQ = [
   { q: "Jasa midman biayanya berapa?", a: "Untuk jasa ini kamu bisa langsung chat kami saja, karena setiap jumlah bisa berbeda ratenya — yang tentunya bersahabat." },
 ];
 
+const REVIEWS = [
+  { name: "Rizky A.", rating: 5, service: "Jual DL", comment: "Fast banget, 2 menit DL langsung masuk. Rate paling enak sejauh ini." },
+  { name: "Dimas P.", rating: 5, service: "Akun Growtopia", comment: "Akun sesuai deskripsi, data diserahin lengkap. No drama, recommended." },
+  { name: "Fahri N.", rating: 5, service: "Jasa Take BGL Donation Box", comment: "Take donation box lancar, adminnya jelasin step by step. Mantap!" },
+  { name: "Yoga S.", rating: 4, service: "Beli BGL", comment: "Proses cepat, chat dibales ramah. Sempet nunggu bentar tapi tetap aman." },
+  { name: "Bagas W.", rating: 5, service: "Midman", comment: "Midman-nya jelas, dua pihak enak. Udah langganan dari 2022." },
+  { name: "Nabil R.", rating: 5, service: "Jual DL", comment: "Jam 1 pagi masih dilayani, transfer duluan tetep aman. Terpercaya." },
+];
+
 async function main() {
   await prisma.settings.upsert({ where: { id: 1 }, update: {}, create: { id: 1 } });
 
@@ -42,6 +51,18 @@ async function main() {
 
   if ((await prisma.faq.count()) === 0) {
     await prisma.faq.createMany({ data: FAQ.map((f, i) => ({ q: f.q, a: f.a, position: i })) });
+  }
+
+  if ((await prisma.review.count()) === 0) {
+    await prisma.review.createMany({
+      data: REVIEWS.map((r) => ({
+        name: r.name,
+        rating: r.rating,
+        service: r.service,
+        comment: r.comment,
+        status: "approved",
+      })),
+    });
   }
 
   console.log("Seed selesai.");

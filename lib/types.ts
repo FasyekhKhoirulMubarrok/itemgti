@@ -45,3 +45,13 @@ export type HistoryDTO = {
   at: string; // ISO
   what: string;
 };
+
+export type ReviewDTO = {
+  id: number;
+  name: string;
+  rating: number; // 1..5
+  service: string;
+  comment: string;
+  status: "pending" | "approved";
+  createdAt: string; // ISO
+};

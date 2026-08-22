@@ -45,7 +45,20 @@ async function main() {
       .filter(Boolean);
 
     for (const stmt of statements) {
-      await prisma.$executeRawUnsafe(stmt);
+      try {
+        await prisma.$executeRawUnsafe(stmt);
+      } catch (err) {
+        // Idempoten: bila objek sudah ada (skema dibuat sebelum tabel pelacak
+        // ini ada, atau migrasi ini pernah setengah jalan), lewati statement itu
+        // dan tetap tandai migrasi sebagai diterapkan. Error lain tetap dilempar.
+        const msg = String(err?.message || err);
+        if (/already exists|duplicate column/i.test(msg)) {
+          const line = msg.split("\n").map((l) => l.trim()).filter(Boolean)[0] || "objek sudah ada";
+          console.warn("  · dilewati:", line);
+          continue;
+        }
+        throw err;
+      }
     }
 
     await prisma.$executeRawUnsafe(

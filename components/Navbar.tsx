@@ -25,7 +25,8 @@ export default function Navbar({
     { href: hx("#kenapa"), label: L("Kenapa Kami", "Why us") },
     { href: hx("#cara"), label: L("Cara Transaksi", "How to") },
     { href: "/katalog", label: L("Katalog", "Accounts") },
-    { href: hx("#testimoni"), label: L("Testimoni", "Reviews") },
+    { href: hx("#testimoni"), label: L("Testimoni", "Screenshots") },
+    { href: hx("#ulasan"), label: L("Ulasan", "Reviews") },
     { href: "/faq", label: "FAQ" },
     { href: hx("#tentang"), label: L("Tentang", "About") },
   ];

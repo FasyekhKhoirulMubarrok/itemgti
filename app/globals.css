@@ -506,3 +506,13 @@ textarea.input {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
+/* — Ulasan: form pindah ke bawah daftar di layar sempit — */
+@media (max-width: 900px) {
+  .ulasan-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .ulasan-grid > .card.elev-sm {
+    position: static !important;
+  }
+}
