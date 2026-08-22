@@ -5,6 +5,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWa from "@/components/FloatingWa";
+import Lightbox from "@/components/Lightbox";
 import { useLang } from "@/lib/i18n";
 import { num, rp, waLink } from "@/lib/format";
 import type { AccountDTO, SettingsDTO } from "@/lib/types";
@@ -21,6 +22,7 @@ export default function KatalogClient({
   const { L } = useLang();
   const [filter, setFilter] = useState<Filter>("all");
   const [q, setQ] = useState("");
+  const [photo, setPhoto] = useState<{ src: string; code: string } | null>(null);
 
   const shown = useMemo(() => {
     return accounts
@@ -90,17 +92,14 @@ export default function KatalogClient({
                 {shown.map((a) => (
                   <tr key={a.id}>
                     <td>
-                      <span
-                        style={{
-                          display: "block",
-                          width: 76,
-                          height: 52,
-                          borderRadius: "var(--radius-sm)",
-                          backgroundColor: "#101a2a",
-                          backgroundSize: "cover",
-                          backgroundPosition: "center",
-                          backgroundImage: `url("${a.photo || "/assets/account-placeholder.jpeg"}")`,
-                        }}
+                      <Thumb
+                        photo={a.photo}
+                        code={a.code}
+                        w={76}
+                        h={52}
+                        radius="var(--radius-sm)"
+                        openLabel={L("Buka foto", "Open photo")}
+                        onOpen={() => a.photo && setPhoto({ src: a.photo, code: a.code })}
                       />
                     </td>
                     <td style={{ fontFamily: "Silkscreen,monospace", fontSize: 15 }}>{a.code}</td>
@@ -149,7 +148,10 @@ export default function KatalogClient({
                 className="card elev-sm hover-md"
                 style={{ padding: 0, overflow: "hidden", gap: 0 }}
               >
-                <div style={{ position: "relative", height: 180 }}>
+                <div
+                  onClick={() => a.photo && setPhoto({ src: a.photo, code: a.code })}
+                  style={{ position: "relative", height: 180, cursor: a.photo ? "zoom-in" : "default" }}
+                >
                   <span
                     style={{
                       position: "absolute",
@@ -166,6 +168,26 @@ export default function KatalogClient({
                       {a.status === "Ready" ? "Ready ✅" : "Sold"}
                     </span>
                   </div>
+                  {a.photo && (
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        position: "absolute",
+                        right: 10,
+                        top: 10,
+                        display: "grid",
+                        placeItems: "center",
+                        width: 30,
+                        height: 30,
+                        borderRadius: "var(--radius-sm)",
+                        background: "color-mix(in srgb,#05070c 55%,transparent)",
+                        color: "#fff",
+                        fontSize: 14,
+                      }}
+                    >
+                      ⤢
+                    </span>
+                  )}
                   <div style={{ position: "absolute", left: 13, bottom: 9, fontFamily: "Silkscreen,monospace", fontSize: 22 }}>{a.code}</div>
                 </div>
                 <div style={{ padding: "14px 15px 15px", display: "flex", flexDirection: "column", gap: 10 }}>
@@ -234,6 +256,79 @@ export default function KatalogClient({
       </main>
       <Footer settings={settings} />
       <FloatingWa wa={settings.wa} />
+      <Lightbox
+        src={photo?.src ?? null}
+        caption={photo?.code}
+        onClose={() => setPhoto(null)}
+      />
     </>
+  );
+}
+
+/** Thumbnail foto akun. Bisa diklik untuk membuka foto besar hanya bila ada
+ *  foto asli (bukan placeholder). */
+function Thumb({
+  photo,
+  code,
+  w,
+  h,
+  radius,
+  openLabel,
+  onOpen,
+}: {
+  photo: string | null;
+  code: string;
+  w: number;
+  h: number;
+  radius: string;
+  openLabel: string;
+  onOpen: () => void;
+}) {
+  const openable = !!photo;
+  const src = photo || "/assets/account-placeholder.jpeg";
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      disabled={!openable}
+      aria-label={openable ? `${openLabel} ${code}` : undefined}
+      style={{
+        position: "relative",
+        display: "block",
+        width: w,
+        height: h,
+        padding: 0,
+        border: 0,
+        borderRadius: radius,
+        overflow: "hidden",
+        cursor: openable ? "zoom-in" : "default",
+        backgroundColor: "#101a2a",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundImage: `url("${src}")`,
+      }}
+    >
+      {openable && (
+        <span
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            right: 3,
+            bottom: 3,
+            display: "grid",
+            placeItems: "center",
+            width: 18,
+            height: 18,
+            borderRadius: 3,
+            background: "color-mix(in srgb,#05070c 60%,transparent)",
+            color: "#fff",
+            fontSize: 11,
+            lineHeight: 1,
+          }}
+        >
+          ⤢
+        </span>
+      )}
+    </button>
   );
 }
