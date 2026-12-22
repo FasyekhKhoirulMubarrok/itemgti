@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useState,
-} from "react";
+import { createContext, useCallback, useContext, useSyncExternalStore, useState } from "react";
 
 export type Lang = "id" | "en";
 
@@ -21,16 +15,18 @@ const Ctx = createContext<LangCtx | null>(null);
 
 const STORAGE_KEY = "itg_lang";
 
+const subscribe = () => () => {};
+function storedLang(): Lang {
+  try {
+    return localStorage.getItem(STORAGE_KEY) === "en" ? "en" : "id";
+  } catch {
+    return "id";
+  }
+}
 export function LangProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("id");
-
-  // Muat preferensi tersimpan setelah mount (hindari mismatch SSR).
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY) as Lang | null;
-      if (saved === "id" || saved === "en") setLangState(saved);
-    } catch {}
-  }, []);
+  const [selected, setLangState] = useState<Lang>();
+  const stored = useSyncExternalStore(subscribe, storedLang, () => "id" as Lang);
+  const lang = selected ?? stored;
 
   const setLang = useCallback((l: Lang) => {
     setLangState(l);

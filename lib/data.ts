@@ -1,13 +1,6 @@
 import "server-only";
 import { prisma } from "./prisma";
-import type {
-  AccountDTO,
-  FaqDTO,
-  HistoryDTO,
-  ReviewDTO,
-  SettingsDTO,
-  TestimonialDTO,
-} from "./types";
+import type { AccountDTO, FaqDTO, HistoryDTO, ReviewDTO, SettingsDTO, TestimonialDTO } from "./types";
 
 function parseArray(json: string): string[] {
   try {
@@ -94,7 +87,6 @@ export async function getApprovedReviews(): Promise<ReviewDTO[]> {
   const rows = await prisma.review.findMany({
     where: { status: "approved" },
     orderBy: { createdAt: "desc" },
-    take: 60,
   });
   return rows.map(toReviewDTO);
 }

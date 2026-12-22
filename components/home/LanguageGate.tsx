@@ -1,71 +1,135 @@
 "use client";
-
-import type { Lang } from "@/lib/i18n";
-
-export default function LanguageGate({ onPick }: { onPick: (l: Lang) => void }) {
+import { useLang } from "@/lib/i18n";
+import { waLink, prettyWa } from "@/lib/format";
+import type { SettingsDTO } from "@/lib/types";
+import { Languages } from "../Navbar";
+export default function LanguageGate({
+  settings,
+  enter,
+}: {
+  settings: SettingsDTO;
+  enter: (page: string) => void;
+}) {
+  const { L } = useLang();
   return (
-    <div
-      style={{
-        position: "fixed",
-        inset: 0,
-        zIndex: 90,
-        background: "radial-gradient(120% 90% at 12% 0%, #1c4a63 0%, #121c2e 55%, #0d1524 100%)",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: 32,
-      }}
-    >
-      <div className="itg-rise" style={{ width: "min(560px,100%)" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 11, marginBottom: 34 }}>
-          <img
-            src="/assets/owner.jpeg"
-            alt="itemgti"
-            style={{ width: 34, height: 34, borderRadius: 10, objectFit: "cover", objectPosition: "50% 40%" }}
-          />
-          <span style={{ fontFamily: "var(--font-heading),monospace", fontSize: 19, letterSpacing: "-.02em" }}>
-            itemgti
-          </span>
+    <main className="welcome-page" id="welcome" aria-labelledby="welcomeTitle">
+      <div className="welcome-sky" aria-hidden="true">
+        <img src="/world/cloud.webp" className="welcome-cloud bg-cloud-left" alt="" />
+        <img src="/world/cloud-alt.webp" className="welcome-cloud bg-cloud-right" alt="" />
+        <img src="/world/tree.webp" className="welcome-tree bg-tree-left" alt="" />
+        <img src="/world/tree.webp" className="welcome-tree bg-tree-right" alt="" />
+        <span className="pixel-glint welcome-spark-a"></span>
+        <span className="pixel-glint welcome-spark-b"></span>
+      </div>
+      <div className="welcome-floor" aria-hidden="true"></div>
+      <div className="welcome-card">
+        <div className="welcome-content">
+          <div className="logo welcome-brand">
+            <img src="/world/owner.webp" alt="" />
+            <div>
+              <strong>
+                ITEM<span className="accent">GTI</span>
+              </strong>
+              <span>GROWTOPIA TRADING</span>
+            </div>
+          </div>
+          <h1 id="welcomeTitle">
+            <span className="welcome-heading-line">{L("Jual & Beli", "Buy & Sell")}</span>
+            <br />
+            DL / BGL
+            <br />
+            <span className="welcome-heading-accent">Growtopia.</span>
+          </h1>
+          <p className="welcome-description">
+            {L(
+              "Store terpercaya sejak 2021 — DL, BGL, akun, midman & jasa take BGL Donation Box.",
+              "Your Growtopia store since 2021 — DL, BGL, accounts, midman & BGL Donation Box service.",
+            )}
+          </p>
+          <div className="welcome-choice">
+            <div className="welcome-lang-row">
+              <span className="welcome-choice-label">{L("Bahasa", "Language")}</span>
+              <Languages welcome />
+            </div>
+            <div className="welcome-actions">
+              <button
+                onClick={() => enter("home")}
+                className="welcome-service welcome-service-primary"
+                type="button"
+              >
+                <span className="welcome-service-icon">
+                  <img src="/world/dl.png" alt="" />
+                </span>
+                <span className="welcome-service-label">{L("Jual & Beli DL BGL", "Buy & Sell DL BGL")}</span>
+                <span className="welcome-service-arrow" aria-hidden="true">
+                  →
+                </span>
+              </button>
+              <button
+                onClick={() => enter("catalog")}
+                className="welcome-service welcome-service-account"
+                type="button"
+              >
+                <span className="welcome-service-icon welcome-shop-icon">
+                  <img src="/world/shop-small.webp" alt="" />
+                </span>
+                <span className="welcome-service-label">
+                  {L("Jual & Beli Akun Growtopia", "Buy & Sell Growtopia Accounts")}
+                </span>
+                <span className="welcome-service-arrow" aria-hidden="true">
+                  →
+                </span>
+              </button>
+              <a
+                href={settings.chWa}
+                className="welcome-service welcome-service-wa"
+                target="_blank"
+                rel="noopener"
+              >
+                <span className="welcome-service-icon">
+                  <img src="/world/whatsapp.webp" alt="" />
+                </span>
+                <span className="welcome-service-label">
+                  {L(
+                    "Join Saluran WA ! Dapetin Promo tiap transaksi nya 👋🏻",
+                    "Join Our WA Channel! Get promos on every transaction 👋🏻",
+                  )}
+                </span>
+                <span className="welcome-service-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+            </div>
+          </div>
+          <div className="welcome-contacts">
+            <a href={"https://instagram.com/" + settings.ig} target="_blank" rel="noopener">
+              <img src="/world/instagram.webp" alt="" />@{settings.ig}
+            </a>
+            <a href={waLink(settings.wa)} target="_blank" rel="noopener">
+              <img src="/world/whatsapp.webp" alt="" />
+              {prettyWa(settings.wa)}
+            </a>
+            <span>Est. 2021</span>
+          </div>
         </div>
-        <div
-          style={{
-            fontFamily: "var(--font-heading),monospace",
-            fontSize: 11,
-            letterSpacing: ".18em",
-            textTransform: "uppercase",
-            color: "var(--color-accent-300)",
-            marginBottom: 14,
-          }}
-        >
-          Pilih bahasa / Select language
-        </div>
-        <h1 style={{ fontSize: 31, margin: "0 0 14px", letterSpacing: "-.03em" }}>
-          Jual &amp; Beli DL / BGL Growtopia
-        </h1>
-        <p style={{ margin: "0 0 34px", maxWidth: "46ch", color: "color-mix(in srgb,var(--color-text) 62%,transparent)", fontSize: 14 }}>
-          Store terpercaya sejak 2021 — DL, BGL, akun, midman &amp; jasa take BGL Donation Box.
-        </p>
-        <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-          <button className="btn btn-primary" onClick={() => onPick("id")} style={{ padding: "12px 22px", fontSize: 14 }}>
-            Bahasa Indonesia
-          </button>
-          <button className="btn btn-secondary" onClick={() => onPick("en")} style={{ padding: "12px 22px", fontSize: 14 }}>
-            English
-          </button>
-        </div>
-        <div
-          style={{
-            marginTop: 44,
-            height: 1,
-            background: "linear-gradient(to right,transparent,var(--color-divider) 48px,var(--color-divider) calc(100% - 48px),transparent)",
-          }}
-        />
-        <div style={{ marginTop: 14, display: "flex", gap: 20, flexWrap: "wrap", fontSize: 11, color: "color-mix(in srgb,var(--color-text) 45%,transparent)" }}>
-          <span>@itemgtii</span>
-          <span>WA 0895-3850-24325</span>
-          <span>Est. 2021</span>
+        <div className="welcome-scene" aria-hidden="true">
+          <img src="/world/cloud.webp" className="welcome-cloud scene-cloud-one" alt="" />
+          <img src="/world/cloud-alt.webp" className="welcome-cloud scene-cloud-two" alt="" />
+          <img src="/world/tree.webp" className="welcome-scene-tree" alt="" />
+          <img src="/world/shop.webp" className="welcome-kiosk" alt="" />
+          <img src="/world/mascot.png" className="welcome-mascot" alt="" />
+          <div className="welcome-lock welcome-lock-dl">
+            <img src="/world/dl.png" alt="" />
+          </div>
+          <div className="welcome-lock welcome-lock-bgl">
+            <img src="/world/bgl.jpg" alt="" />
+          </div>
+          <span className="pixel-glint scene-spark-one"></span>
+          <span className="pixel-glint scene-spark-two"></span>
+          <span className="pixel-glint scene-spark-three"></span>
+          <div className="welcome-scene-ground"></div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

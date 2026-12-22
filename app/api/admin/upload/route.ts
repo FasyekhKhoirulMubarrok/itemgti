@@ -24,7 +24,8 @@ export async function POST(req: Request) {
   const form = await req.formData();
   const file = form.get("file");
   const type = String(form.get("type") || "default");
-  const preset = PRESETS[type] || PRESETS.default;
+  if (!Object.hasOwn(PRESETS, type)) return NextResponse.json({ error: "Tipe tidak valid" }, { status: 400 });
+  const preset = PRESETS[type];
 
   if (!(file instanceof Blob) || file.size === 0) {
     return NextResponse.json({ error: "File tidak ada." }, { status: 400 });

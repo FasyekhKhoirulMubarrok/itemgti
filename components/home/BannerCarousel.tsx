@@ -1,100 +1,126 @@
 "use client";
-
 import { useEffect, useState } from "react";
 import { useLang } from "@/lib/i18n";
 import type { SettingsDTO } from "@/lib/types";
-
-export default function BannerCarousel({ settings }: { settings: SettingsDTO }) {
+export function useSlides(count: number) {
   const { L } = useLang();
-  const [slide, setSlide] = useState(0);
-  const banners = settings.banners.slice(0, 5);
-
+  const [index, go] = useState(0),
+    [paused, pause] = useState(false),
+    [hover, setHover] = useState(false),
+    [focus, setFocus] = useState(false),
+    [hidden, hide] = useState(true);
   useEffect(() => {
-    const t = setInterval(() => setSlide((s) => (s + 1) % 5), 5200);
-    return () => clearInterval(t);
+    const media = matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => hide(document.hidden || media.matches);
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    media.addEventListener("change", sync);
+    return () => {
+      document.removeEventListener("visibilitychange", sync);
+      media.removeEventListener("change", sync);
+    };
   }, []);
-
-  return (
-    <section style={{ padding: "34px 0 0" }}>
-      <div
-        style={{
-          position: "relative",
-          borderRadius: "var(--radius-lg)",
-          overflow: "hidden",
-          boxShadow: "var(--shadow-sm)",
-          background: "var(--color-surface)",
-        }}
+  const stop = paused || hover || focus || hidden || count < 2;
+  useEffect(() => {
+    if (stop) return;
+    const t = setTimeout(() => go((index + 1) % count), 8000);
+    return () => clearTimeout(t);
+  }, [stop, index, count]);
+  return {
+    index,
+    go,
+    handlers: {
+      onMouseEnter: () => setHover(true),
+      onMouseLeave: () => setHover(false),
+      onFocus: () => setFocus(true),
+      onBlur: () => setFocus(false),
+    },
+    play: (
+      <button
+        className="iconbtn"
+        aria-label={paused ? L("Putar", "Play") : L("Jeda", "Pause")}
+        onClick={() => pause(!paused)}
       >
-        <div
-          style={{
-            display: "flex",
-            transition: "transform .7s cubic-bezier(.4,0,.2,1)",
-            transform: `translateX(${-100 * slide}%)`,
-          }}
-        >
-          {banners.map((src, i) => (
-            <div key={i} style={{ flex: "0 0 100%", height: 360, position: "relative" }}>
-              {src ? (
-                <span
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    backgroundSize: "cover",
-                    backgroundPosition: "center",
-                    backgroundImage: `url("${src}")`,
-                  }}
+        {paused ? "▶" : "Ⅱ"}
+      </button>
+    ),
+    progress: <span key={index} style={{ animation: stop ? "none" : "slideTime 8s linear forwards" }} />,
+  };
+}
+export default function BannerCarousel({ settings }: { settings: SettingsDTO }) {
+  const images = settings.banners.filter(Boolean);
+  const { index, go, handlers, play, progress } = useSlides(images.length);
+  const { L } = useLang();
+  return (
+    <section className="section banner-section" id="promo">
+      <div className="wrap">
+        <div className="world-banner" {...handlers}>
+          <div className="banner-viewport">
+            <div className={"banner-stage " + (images.length ? "has-banner-image" : "")}>
+              {images.length ? (
+                <img
+                  className="banner-real-image"
+                  src={images[index]}
+                  alt={settings.promo || "ItemGTI"}
+                  loading="lazy"
                 />
               ) : (
-                <span
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    display: "grid",
-                    placeItems: "center",
-                    background: "repeating-linear-gradient(45deg,#16233a,#16233a 12px,#182740 12px,#182740 24px)",
-                    color: "color-mix(in srgb,var(--color-text) 40%,transparent)",
-                    fontSize: 13,
-                    textAlign: "center",
-                    padding: 20,
-                  }}
-                >
-                  {L(`Slot promo / giveaway ${i + 1} — banner 1600×720`, `Promo / giveaway slot ${i + 1} — banner 1600×720`)}
-                </span>
-              )}
-              {i === 0 && settings.promo && (
-                <div
-                  style={{
-                    position: "absolute",
-                    inset: "auto 0 0 0",
-                    padding: "22px 24px",
-                    background: "linear-gradient(to top,#121c2e 10%,transparent)",
-                    fontFamily: "var(--font-heading),monospace",
-                    fontSize: 14,
-                  }}
-                >
-                  {settings.promo}
-                </div>
+                <>
+                  <div className="banner-scene">
+                    <img className="banner-cloud" src="/world/cloud.webp" alt="" />
+                    <img className="banner-tree" src="/world/tree.webp" alt="" />
+                    <div className="banner-ground" />
+                  </div>
+                  <div className="banner-copy">
+                    <h2>ItemGTI</h2>
+                    <p>{settings.promo}</p>
+                    <div className="banner-methods">
+                      {settings.payments.map((p, i) => (
+                        <span key={i}>{p}</span>
+                      ))}
+                    </div>
+                  </div>
+                </>
               )}
             </div>
-          ))}
-        </div>
-        <div style={{ position: "absolute", right: 20, bottom: 18, display: "flex", gap: 7, zIndex: 2 }}>
-          {[0, 1, 2, 3, 4].map((i) => (
-            <button
-              key={i}
-              aria-label={`Slide ${i + 1}`}
-              onClick={() => setSlide(i)}
-              style={{
-                width: 24,
-                height: 4,
-                border: 0,
-                padding: 0,
-                borderRadius: 99,
-                cursor: "pointer",
-                background: i === slide ? "var(--color-accent)" : "color-mix(in srgb, var(--color-text) 25%, transparent)",
-              }}
-            />
-          ))}
+          </div>
+          {images.length > 0 && (
+            <div className="banner-controls">
+              <span>{settings.promo}</span>
+              {images.length > 1 && (
+                <>
+                  <div className="banner-dots">
+                    {images.map((src, i) => (
+                      <button
+                        key={i}
+                        className={i === index ? "active" : ""}
+                        aria-label={"Banner " + (i + 1)}
+                        onClick={() => go(i)}
+                      />
+                    ))}
+                  </div>
+                  <div className="banner-control-right">
+                    <button
+                      className="iconbtn"
+                      aria-label={L("Sebelumnya", "Previous")}
+                      onClick={() => go((index + images.length - 1) % images.length)}
+                    >
+                      ‹
+                    </button>
+                    {play}
+                    <button
+                      className="iconbtn"
+                      aria-label={L("Berikutnya", "Next")}
+                      onClick={() => go((index + 1) % images.length)}
+                    >
+                      ›
+                    </button>
+                  </div>
+                </>
+              )}
+            </div>
+          )}
+          <div className="banner-timer">{progress}</div>
         </div>
       </div>
     </section>

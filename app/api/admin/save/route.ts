@@ -1,3 +1,4 @@
+import { schedule } from "@/lib/hours";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { isLoggedIn } from "@/lib/auth";
@@ -34,7 +35,7 @@ const str = (v: unknown) => String(v ?? "");
 
 function rateDiff(
   prev: { dlBuy: number; dlSell: number; bglBuy: number; bglSell: number },
-  next: { dlBuy: number; dlSell: number; bglBuy: number; bglSell: number }
+  next: { dlBuy: number; dlSell: number; bglBuy: number; bglSell: number },
 ): string | null {
   const bits: string[] = [];
   if (prev.dlBuy !== next.dlBuy) bits.push(`DL beli ${prev.dlBuy} → ${next.dlBuy}`);
@@ -57,13 +58,29 @@ export async function POST(req: Request) {
   }
 
   const s = body.settings;
+  if (
+    !s ||
+    !schedule(String(s.hours)) ||
+    !s.rates ||
+    ![s.rates.dlBuy, s.rates.dlSell, s.rates.bglBuy, s.rates.bglSell].every(
+      (n) => Number.isSafeInteger(n) && n >= 0 && n <= 2147483647,
+    ) ||
+    ![body.accounts, body.faqs, body.testimonials, s.payments, s.banners].every(Array.isArray) ||
+    body.accounts.some((a) => !a.code?.trim() || !Number.isSafeInteger(a.price) || a.price < 0) ||
+    new Set(body.accounts.map((a) => a.code.trim())).size !== body.accounts.length ||
+    [s.chWa, s.chIg].some((url) => url && !/^https:\/\//i.test(url))
+  )
+    return NextResponse.json({ error: "Periksa jam WIB, harga, kode akun unik dan URL HTTPS." }, { status: 400 });
   const rates = {
     dlBuy: int(s.rates.dlBuy),
     dlSell: int(s.rates.dlSell),
     bglBuy: int(s.rates.bglBuy),
     bglSell: int(s.rates.bglSell),
   };
-  const payments = (s.payments || []).map(str).map((x) => x.trim()).filter(Boolean);
+  const payments = (s.payments || [])
+    .map(str)
+    .map((x) => x.trim())
+    .filter(Boolean);
   const banners = Array.from({ length: 5 }, (_, i) => str(s.banners?.[i] || ""));
 
   const prev = await prisma.settings.findUnique({ where: { id: 1 } });
@@ -114,7 +131,12 @@ export async function POST(req: Request) {
           code: str(a.code) || `A${7000 + i}`,
           price: int(a.price),
           status: a.status === "Sold" ? "Sold" : "Ready",
-          specs: JSON.stringify((a.specs || []).map(str).map((x) => x.trim()).filter(Boolean)),
+          specs: JSON.stringify(
+            (a.specs || [])
+              .map(str)
+              .map((x) => x.trim())
+              .filter(Boolean),
+          ),
           note: str(a.note),
           photo: a.photo ? str(a.photo) : null,
           position: i,
